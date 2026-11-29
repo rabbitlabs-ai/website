@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply · Rabbit Labs</title>
+<meta name="description" content="Apply for contract work with Rabbit Labs.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#fff;--navy:#0a2540;--deep:#1b4965;--sky:#5fa8d3;--foam:#bee9e8;--grey:#8a96a3;--err:#a3261c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:40px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px}
+.top img{height:30px;display:block}
+.mono{font:500 13px/1.4 "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+h1{font-weight:700;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.025em;line-height:1.08;margin:10px 0 14px}
+p.lede{color:var(--deep);font-size:clamp(17px,1.7vw,20px);max-width:620px;margin:0}
+a{color:var(--navy);text-decoration-color:var(--sky);text-underline-offset:4px}
+[hidden]{display:none!important}
+
+form{margin-top:36px}
+.group{border-top:1px solid var(--sky);padding:16px 0 30px}
+.group h2{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.wide{grid-column:1/-1}
+label{font-weight:600;font-size:15px;line-height:1.3}
+.hint{font-size:14px;line-height:1.35;color:var(--deep)}
+input,select,textarea{font:inherit;font-size:16px;line-height:1.4;color:var(--navy);background:#fff;border:1px solid var(--navy);border-radius:0;padding:11px 12px;width:100%;min-height:48px;-webkit-appearance:none;appearance:none}
+textarea{min-height:132px;resize:vertical}
+select{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230a2540' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+input[type=file]{padding:8px}
+input[type=file]::file-selector-button{font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:var(--foam);border:0;border-radius:0;padding:6px 12px;margin-right:12px;cursor:pointer}
+::placeholder{color:var(--grey);opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.send{border-top:1px solid var(--navy);padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.btn{font:inherit;font-weight:600;color:#fff;background:var(--navy);border:0;border-radius:0;padding:14px 26px;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn:disabled{opacity:.5;cursor:default;background:var(--navy)}
+.send .hint{flex:1 1 220px}
+.msg{margin:18px 0 0;padding:12px 14px;border:1px solid var(--sky);color:var(--deep)}
+.msg.err{border-color:var(--err);color:var(--err)}
+.msg.err a{color:inherit}
+#done{outline:0}
+.credit{margin-top:44px;color:var(--grey)}
+
+@media (max-width:640px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .top{margin-bottom:28px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/"><img src="/assets/logo.svg" alt="Rabbit Labs"></a><span class="mono">rabbitlab.ai/apply</span></div>
+
+  <div id="ask">
+    <div class="mono">Work with us</div>
+    <h1>Apply to work with Rabbit Labs.</h1>
+    <p class="lede">We build the AI in-betweening engine for 2D animation, and we're bringing on a few students for contract work. Fill this in once. If you're shortlisted, we'll email you to set up a short interview.</p>
+
+    <form id="apply">
+      <div class="group">
+        <h2 class="mono">About you</h2>
+        <div class="grid">
+          <div class="f"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+          <div class="f"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="+91 98765 43210" required></div>
+          <div class="f"><label for="college">College</label><input id="college" name="college" type="text" autocomplete="organization" maxlength="150" required></div>
+          <div class="f wide"><label for="program">Degree and year</label><input id="program" name="program" type="text" maxlength="120" placeholder="B.Tech CSE, 3rd year" required></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="mono">Your work</h2>
+        <div class="grid">
+          <div class="f wide"><label for="resume">Resume</label><input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="resume-hint" required><span class="hint" id="resume-hint">PDF, up to 5 MB.</span></div>
+          <div class="f wide"><label for="link">GitHub, portfolio or LinkedIn</label><input id="link" name="link" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="github.com/you" required></div>
+          <div class="f wide"><label for="strength">What are you strongest at?</label><input id="strength" name="strength" type="text" maxlength="200" placeholder="Python and ML, frontend, design, outreach" required></div>
+          <div class="f wide"><label for="proud">One thing you built or did that you're proud of</label><textarea id="proud" name="proud" maxlength="1500" aria-describedby="proud-hint" required></textarea><span class="hint" id="proud-hint">A link and two or three lines on your part in it.</span></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="mono">Availability</h2>
+        <div class="grid">
+          <div class="f"><label for="hours">Hours per week you can give</label>
+            <select id="hours" name="hours" required>
+              <option value="" selected disabled>Choose one</option>
+              <option>Under 10</option>
+              <option>10 to 20</option>
+              <option>20 to 30</option>
+              <option>30 or more</option>
+            </select>
+          </div>
+          <div class="f"><label for="start">Earliest start date</label><input id="start" name="start" type="date" required></div>
+          <div class="f wide"><label for="pay">Expected monthly pay (INR)</label><input id="pay" name="pay" type="text" inputmode="numeric" maxlength="60" placeholder="15,000" required></div>
+        </div>
+      </div>
+
+      <div class="hp" aria-hidden="true"><input type="text" name="rl_extra" tabindex="-1" autocomplete="off"></div>
+
+      <div class="send">
+        <button class="btn" type="submit">Send application</button>
+        <span class="hint">We only use these details to review your application.</span>
+      </div>
+      <p class="msg" id="msg" role="status" hidden></p>
+    </form>
+  </div>
+
+  <div id="done" tabindex="-1" hidden>
+    <div class="mono">Application received</div>
+    <h1>Thanks, <span id="done-name">there</span>.</h1>
+    <p class="lede">We have your application. If you're shortlisted, we'll email you at <b id="done-email"></b> to set up a short interview.</p>
+  </div>
+
+  <p class="credit mono">Questions: <a href="mailto:founders@rabbitlab.ai">founders@rabbitlab.ai</a> &nbsp;·&nbsp; <a href="/">rabbitlab.ai</a></p>
+</main>
+
+<script>
+(() => {
+  // Google Apps Script web app that receives applications (URL ends in /exec). Empty = applications closed.
+  const ENDPOINT = '';
+  const MAX_BYTES = 5 * 1024 * 1024;
+  const FIELDS = ['name', 'email', 'whatsapp', 'college', 'program', 'link', 'strength', 'proud', 'hours', 'start', 'pay'];
+  const FAILED = 'That didn\'t go through. Please try again. If it keeps failing, email your resume to <a href="mailto:founders@rabbitlab.ai">founders@rabbitlab.ai</a>.';
+
+  const form = document.getElementById('apply');
+  const btn = form.querySelector('button[type=submit]');
+  const msg = document.getElementById('msg');
+  const file = form.elements.resume;
+
+  const say = (html, isError) => {
+    msg.innerHTML = html;
+    msg.classList.toggle('err', !!isError);
+    msg.hidden = !html;
+  };
+
+  // The earliest start date can't be in the past (local date, not UTC).
+  form.elements.start.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  if (!ENDPOINT) {
+    btn.disabled = true;
+    say('Applications open shortly. Please check back soon.');
+  }
+
+  const checkFile = () => {
+    const f = file.files[0];
+    let problem = '';
+    if (f && !(f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) problem = 'Please upload your resume as a PDF.';
+    else if (f && f.size > MAX_BYTES) problem = 'That PDF is over 5 MB. Please upload a smaller one.';
+    file.setCustomValidity(problem);
+  };
+  file.addEventListener('change', checkFile);
+
+  const toBase64 = f => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(f);
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    checkFile();
+    if (!form.reportValidity()) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    say('');
+    try {
+      const f = file.files[0];
+      const payload = { rl_extra: form.elements.rl_extra.value };
+      for (const k of FIELDS) payload[k] = form.elements[k].value.trim();
+      payload.resume = { name: f.name, data: await toBase64(f) };
+
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 90000);
+      // text/plain keeps this a "simple" request, so the browser sends no CORS preflight (Apps Script can't answer one).
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: ctl.signal,
+      });
+      clearTimeout(timer);
+      const out = await res.json();
+      if (!out.ok) {
+        const reason = document.createElement('span');
+        reason.textContent = out.message || '';
+        say(out.message ? reason.innerHTML : FAILED, true);
+        btn.disabled = false;
+        btn.textContent = 'Send application';
+        return;
+      }
+      document.getElementById('done-name').textContent = payload.name.split(/\s+/)[0] || 'there';
+      document.getElementById('done-email').textContent = payload.email;
+      document.getElementById('ask').hidden = true;
+      const done = document.getElementById('done');
+      done.hidden = false;
+      window.scrollTo(0, 0);
+      done.focus();
+    } catch (err) {
+      say(FAILED, true);
+      btn.disabled = false;
+      btn.textContent = 'Send application';
+    }
+  });
+})();
+</script>
+</body>
+</html>
