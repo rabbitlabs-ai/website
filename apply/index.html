@@ -31,6 +31,7 @@ form{margin-top:36px}
 .f{display:flex;flex-direction:column;gap:6px;min-width:0}
 .f.wide{grid-column:1/-1}
 label{font-weight:600;font-size:15px;line-height:1.3}
+.opt{font-weight:400;color:var(--deep)}
 .hint{font-size:14px;line-height:1.35;color:var(--deep)}
 input,select,textarea{font:inherit;font-size:16px;line-height:1.4;color:var(--navy);background:#fff;border:1px solid var(--navy);border-radius:0;padding:11px 12px;width:100%;min-height:48px;-webkit-appearance:none;appearance:none}
 textarea{min-height:132px;resize:vertical}
@@ -82,7 +83,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
         <h2 class="mono">Your work</h2>
         <div class="grid">
           <div class="f wide"><label for="resume">Resume</label><input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="resume-hint" required><span class="hint" id="resume-hint">PDF, up to 5 MB.</span></div>
-          <div class="f wide"><label for="link">GitHub, portfolio or LinkedIn</label><input id="link" name="link" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="github.com/you" required></div>
+          <div class="f"><label for="github">GitHub</label><input id="github" name="github" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="github.com/you" pattern=".*[Gg]it[Hh]ub\.com/.+" title="Your GitHub profile link, like github.com/you" required></div>
+          <div class="f"><label for="linkedin">LinkedIn</label><input id="linkedin" name="linkedin" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="linkedin.com/in/you" pattern=".*([Ll]inked[Ii]n\.com|lnkd\.in)/.+" title="Your LinkedIn profile link, like linkedin.com/in/you" required></div>
+          <div class="f wide"><label for="portfolio">Portfolio <span class="opt">(optional)</span></label><input id="portfolio" name="portfolio" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="yoursite.com"></div>
           <div class="f wide"><label for="strength">What are you strongest at?</label><input id="strength" name="strength" type="text" maxlength="200" placeholder="Python and ML, frontend, design, outreach" required></div>
           <div class="f wide"><label for="proud">One thing you built or did that you're proud of</label><textarea id="proud" name="proud" maxlength="1500" aria-describedby="proud-hint" required></textarea><span class="hint" id="proud-hint">A link and two or three lines on your part in it.</span></div>
         </div>
@@ -129,7 +132,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   // Google Apps Script web app that receives applications (URL ends in /exec). Empty = applications closed.
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2f0nbh0R8Eeq6_y-y0HBn-VN645fz9ZvbfTiiaWaDB7h1Axmzi6K0bMmKFjpepR-s/exec';
   const MAX_BYTES = 5 * 1024 * 1024;
-  const FIELDS = ['name', 'email', 'whatsapp', 'program', 'link', 'strength', 'proud', 'hours', 'start', 'pay'];
+  const FIELDS = ['name', 'email', 'whatsapp', 'program', 'github', 'linkedin', 'portfolio', 'strength', 'proud', 'hours', 'start', 'pay'];
   const FAILED = 'That didn\'t go through. Please try again. If it keeps failing, email your resume to <a href="mailto:founders@rabbitlab.ai">founders@rabbitlab.ai</a>.';
 
   const form = document.getElementById('apply');
@@ -180,6 +183,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       const f = file.files[0];
       const payload = { rl_extra: form.elements.rl_extra.value };
       for (const k of FIELDS) payload[k] = form.elements[k].value.trim();
+      // Earlier versions of the script expect all links in one `link` field; newer ones ignore it.
+      payload.link = [payload.github, payload.linkedin, payload.portfolio].filter(Boolean).join('\n');
       payload.resume = { name: f.name, data: await toBase64(f) };
 
       const ctl = new AbortController();
