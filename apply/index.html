@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apply · Rabbit Labs</title>
-<meta name="description" content="Apply for contract work with Rabbit Labs.">
+<meta name="description" content="Apply to work for Rabbit Labs.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -63,8 +63,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div class="top"><a href="/"><img src="/assets/logo.svg" alt="Rabbit Labs"></a><span class="mono">rabbitlab.ai/apply</span></div>
 
   <div id="ask">
-    <div class="mono">Work with us</div>
-    <h1>Apply to work with Rabbit Labs.</h1>
+    <div class="mono">Work for us</div>
+    <h1>Apply to work for Rabbit Labs.</h1>
     <p class="lede">We build the AI in-betweening engine for 2D animation, and we're bringing on a few students for contract work. Fill this in once. If you're shortlisted, we'll email you to set up a short interview.</p>
 
     <form id="apply">
@@ -74,8 +74,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
           <div class="f"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
           <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
           <div class="f"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="+91 98765 43210" required></div>
-          <div class="f"><label for="college">College</label><input id="college" name="college" type="text" autocomplete="organization" maxlength="150" required></div>
-          <div class="f wide"><label for="program">Degree and year</label><input id="program" name="program" type="text" maxlength="120" placeholder="B.Tech CSE, 3rd year" required></div>
+          <div class="f"><label for="program">Branch and year</label><input id="program" name="program" type="text" maxlength="120" placeholder="CSE, 3rd year" required></div>
         </div>
       </div>
 
@@ -130,7 +129,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   // Google Apps Script web app that receives applications (URL ends in /exec). Empty = applications closed.
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2f0nbh0R8Eeq6_y-y0HBn-VN645fz9ZvbfTiiaWaDB7h1Axmzi6K0bMmKFjpepR-s/exec';
   const MAX_BYTES = 5 * 1024 * 1024;
-  const FIELDS = ['name', 'email', 'whatsapp', 'college', 'program', 'link', 'strength', 'proud', 'hours', 'start', 'pay'];
+  const FIELDS = ['name', 'email', 'whatsapp', 'program', 'link', 'strength', 'proud', 'hours', 'start', 'pay'];
   const FAILED = 'That didn\'t go through. Please try again. If it keeps failing, email your resume to <a href="mailto:founders@rabbitlab.ai">founders@rabbitlab.ai</a>.';
 
   const form = document.getElementById('apply');
