@@ -32,6 +32,13 @@ form{margin-top:36px}
 .f.wide{grid-column:1/-1}
 label{font-weight:600;font-size:15px;line-height:1.3}
 .opt{font-weight:400;color:var(--deep)}
+.note{margin:0 0 16px;color:var(--deep);font-size:16px;max-width:620px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.role{border:1px solid var(--sky);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.role b{font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.role .what{font-size:15px;line-height:1.4;color:var(--deep)}
+.role a{font-size:15px;font-weight:600;margin-top:auto;padding-top:6px}
+.hint.wide{grid-column:1/-1}
 .hint{font-size:14px;line-height:1.35;color:var(--deep)}
 input,select,textarea{font:inherit;font-size:16px;line-height:1.4;color:var(--navy);background:#fff;border:1px solid var(--navy);border-radius:0;padding:11px 12px;width:100%;min-height:48px;-webkit-appearance:none;appearance:none}
 textarea{min-height:132px;resize:vertical}
@@ -54,7 +61,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .credit{margin-top:44px;color:var(--grey)}
 
 @media (max-width:640px){
-  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid,.roles{grid-template-columns:minmax(0,1fr)}
   .top{margin-bottom:28px}
 }
 </style>
@@ -66,9 +73,41 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <div id="ask">
     <div class="mono">Work for us</div>
     <h1>Apply to work for Rabbit Labs.</h1>
-    <p class="lede">We build the AI in-betweening engine for 2D animation, and we're bringing on a few students for contract work. Fill this in once. If you're shortlisted, we'll email you to set up a short interview.</p>
+    <p class="lede">We build the AI in-betweening engine for 2D animation, and we're bringing on four undergraduate technical leads for part-time research contract work. Read the roles, pick up to two, and fill this in once. If you're shortlisted, we'll email you to set up a short interview.</p>
 
     <form id="apply">
+      <div class="group">
+        <h2 class="mono">The roles</h2>
+        <p class="note">Four technical lead roles across two research tracks. Read the description of any role you are interested in before you choose.</p>
+        <div class="roles">
+          <div class="role"><span class="mono">In-betweening models</span><b>Technical Lead, In-betweening Model</b><span class="what">Raise the output quality of the model we have already built, through architecture and training decisions.</span><a href="/apply/jd/in-betweening-model.pdf" target="_blank" rel="noopener nofollow">Read the full description (PDF)</a></div>
+          <div class="role"><span class="mono">In-betweening models</span><b>Technical Lead, Open Research</b><span class="what">Test other ways of doing in-betweening and show which one gives the best output.</span><a href="/apply/jd/open-research.pdf" target="_blank" rel="noopener nofollow">Read the full description (PDF)</a></div>
+          <div class="role"><span class="mono">Evaluation and data</span><b>Technical Lead, Benchmark and Evaluation</b><span class="what">Build the benchmark and evaluation pipeline that scores every model, ours and others, on one test bench.</span><a href="/apply/jd/benchmark-and-evaluation.pdf" target="_blank" rel="noopener nofollow">Read the full description (PDF)</a></div>
+          <div class="role"><span class="mono">Evaluation and data</span><b>Technical Lead, Dataset and Data Pipeline</b><span class="what">Decide what data the model needs and build the pipeline that collects it, with quality ahead of volume.</span><a href="/apply/jd/dataset-and-data-pipeline.pdf" target="_blank" rel="noopener nofollow">Read the full description (PDF)</a></div>
+        </div>
+        <div class="grid">
+          <div class="f"><label for="role1">First choice</label>
+            <select id="role1" name="role1" aria-describedby="role-hint" required>
+              <option value="" selected disabled>Choose a role</option>
+              <option>Technical Lead, In-betweening Model</option>
+              <option>Technical Lead, Open Research</option>
+              <option>Technical Lead, Benchmark and Evaluation</option>
+              <option>Technical Lead, Dataset and Data Pipeline</option>
+            </select>
+          </div>
+          <div class="f"><label for="role2">Second choice <span class="opt">(optional)</span></label>
+            <select id="role2" name="role2" aria-describedby="role-hint">
+              <option value="" selected>No second choice</option>
+              <option>Technical Lead, In-betweening Model</option>
+              <option>Technical Lead, Open Research</option>
+              <option>Technical Lead, Benchmark and Evaluation</option>
+              <option>Technical Lead, Dataset and Data Pipeline</option>
+            </select>
+          </div>
+          <span class="hint wide" id="role-hint">You can choose up to two roles. Your first choice is your priority; the answers below should be about that role.</span>
+        </div>
+      </div>
+
       <div class="group">
         <h2 class="mono">About you</h2>
         <div class="grid">
@@ -87,7 +126,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
           <div class="f"><label for="linkedin">LinkedIn</label><input id="linkedin" name="linkedin" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="linkedin.com/in/you" pattern=".*([Ll]inked[Ii]n\.com|lnkd\.in)/.+" title="Your LinkedIn profile link, like linkedin.com/in/you" required></div>
           <div class="f wide"><label for="portfolio">Portfolio <span class="opt">(optional)</span></label><input id="portfolio" name="portfolio" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="yoursite.com"></div>
           <div class="f wide"><label for="strength">What are you strongest at?</label><input id="strength" name="strength" type="text" maxlength="200" placeholder="Python and ML, frontend, design, outreach" required></div>
-          <div class="f wide"><label for="proud">One thing you built or did that you're proud of</label><textarea id="proud" name="proud" maxlength="1500" aria-describedby="proud-hint" required></textarea><span class="hint" id="proud-hint">A link and two or three lines on your part in it.</span></div>
+          <div class="f wide"><label for="proud">One thing you built or did that you're proud of</label><textarea id="proud" name="proud" maxlength="1500" aria-describedby="proud-hint" required></textarea><span class="hint" id="proud-hint">A link and two or three lines on your part in it. It must be relevant to the role you are applying for.</span></div>
+          <div class="f wide"><label for="fit">Why would you be good for this role?</label><textarea id="fit" name="fit" maxlength="1500" aria-describedby="fit-hint" required></textarea><span class="hint" id="fit-hint">Tell us what in your past experience lines up with the role. Keep it specific and relevant to the role.</span></div>
         </div>
       </div>
 
@@ -132,7 +172,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   // Google Apps Script web app that receives applications (URL ends in /exec). Empty = applications closed.
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2f0nbh0R8Eeq6_y-y0HBn-VN645fz9ZvbfTiiaWaDB7h1Axmzi6K0bMmKFjpepR-s/exec';
   const MAX_BYTES = 5 * 1024 * 1024;
-  const FIELDS = ['name', 'email', 'whatsapp', 'program', 'github', 'linkedin', 'portfolio', 'strength', 'proud', 'hours', 'start', 'pay'];
+  const FIELDS = ['role1', 'role2', 'name', 'email', 'whatsapp', 'program', 'github', 'linkedin', 'portfolio', 'strength', 'proud', 'fit', 'hours', 'start', 'pay'];
   const FAILED = 'That didn\'t go through. Please try again. If it keeps failing, email your resume to <a href="mailto:founders@rabbitlab.ai">founders@rabbitlab.ai</a>.';
 
   const form = document.getElementById('apply');
@@ -163,6 +203,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   };
   file.addEventListener('change', checkFile);
 
+  // The second choice must differ from the first.
+  const role1 = form.elements.role1, role2 = form.elements.role2;
+  const checkRoles = () => {
+    for (const o of role2.options) o.disabled = !!o.value && o.value === role1.value;
+    role2.setCustomValidity(role2.value && role2.value === role1.value ? 'Pick a different role for your second choice.' : '');
+  };
+  role1.addEventListener('change', checkRoles);
+  role2.addEventListener('change', checkRoles);
+
   const toBase64 = f => new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(String(r.result).split(',')[1] || '');
@@ -174,6 +223,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     e.preventDefault();
     if (btn.disabled) return;
     checkFile();
+    checkRoles();
     if (!form.reportValidity()) return;
 
     btn.disabled = true;
@@ -183,8 +233,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       const f = file.files[0];
       const payload = { rl_extra: form.elements.rl_extra.value };
       for (const k of FIELDS) payload[k] = form.elements[k].value.trim();
-      // Earlier versions of the script expect all links in one `link` field; newer ones ignore it.
-      payload.link = [payload.github, payload.linkedin, payload.portfolio].filter(Boolean).join('\n');
       payload.resume = { name: f.name, data: await toBase64(f) };
 
       const ctl = new AbortController();
