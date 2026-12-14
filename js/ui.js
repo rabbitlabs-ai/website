@@ -8,13 +8,13 @@ const film = $('#film'), sheet = $('#sheet'), fno = $('#fno'), cursor = $('#curs
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 const row = r => $(`.row[data-r="${r}"]`, sheet), cellsOf = r => $('.cells', row(r));
 
-// loader: a frame counter that runs up while the drawings download
+// loader: counts to 100 while the drawings download
 let shown = 0, done = false;
 const tick = setInterval(() => {
-  shown = Math.min(shown + (done ? 9 : Math.max(.4, (82 - shown) * .06)), 96);
+  shown = Math.min(shown + (done ? 9 : Math.max(.4, (85 - shown) * .06)), 100);
   count.textContent = String(Math.floor(shown)).padStart(3, '0');
-  loader.style.setProperty('--load', shown / 96);
-  if (shown >= 96) { clearInterval(tick); start(); }
+  loader.style.setProperty('--load', shown / 100);
+  if (shown >= 100) { clearInterval(tick); start(); }
 }, 40);
 
 let S = null, built = false;
