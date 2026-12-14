@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#eef1f4">
 <link rel="canonical" href="https://rabbitlab.ai/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="preload" href="assets/fonts/aspekta-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 
@@ -75,21 +75,22 @@
   </div>
 </section>
 
-<section class="plain" id="studio">
-  <h2>Built to sit inside a studio.</h2>
-  <ol class="facts">
-    <li><h3>Runs on your machines</h3><p>The model runs locally. A laptop is enough for in-betweening, at under a second a drawing.</p></li>
-    <li><h3>Your art stays yours</h3><p>Drawings stay in your building and are never used for training without your permission.</p></li>
-    <li><h3>Editable output</h3><p>What comes out is vector line, so an animator can fix one line and keep the frame.</p></li>
-  </ol>
+<section class="studio" id="studio">
+  <p class="say" id="say">Built to sit inside a studio. It runs on your own machines, draws an in-between in under a second, and hands back lines your animators can edit. Your drawings are never used for training without your permission.</p>
+  <dl class="spec">
+    <div><dt>Where it runs</dt><dd>Locally, on your hardware. A laptop is enough for in-betweening.</dd></div>
+    <div><dt>Speed</dt><dd>Under a second per in-between.</dd></div>
+    <div><dt>Output</dt><dd>Vector line. Fix one line and keep the frame.</dd></div>
+    <div><dt>Your art</dt><dd>Stays in your building. Never used for training without your permission.</dd></div>
+  </dl>
 </section>
 
 <section class="plain" id="team">
   <h2>Team</h2>
   <ul class="people">
-    <li><span class="pic" data-photo="assets/rithwick-cut.webp"><img src="assets/rithwick-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Rithwick Sethi</h3><p>Co-founder, CEO</p></li>
-    <li><span class="pic" data-photo="assets/om-cut.webp"><img src="assets/om-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Om Kulkarni</h3><p>Co-founder</p></li>
-    <li><span class="pic" data-photo="assets/hasita-cut.webp"><img src="assets/hasita-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Hasita Bommakanti</h3><p>Co-founder</p></li>
+    <li><span class="pic" data-photo="assets/rithwick-cut.webp"><img src="assets/rithwick-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Rithwick Sethi</h3><a class="in" href="https://www.linkedin.com/in/rithwicksethi/" target="_blank" rel="noopener" aria-label="Rithwick Sethi on LinkedIn">LinkedIn</a><p>Co-founder, CEO</p></li>
+    <li><span class="pic" data-photo="assets/om-cut.webp"><img src="assets/om-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Om Kulkarni</h3><a class="in" href="https://www.linkedin.com/in/kulkarni-om/" target="_blank" rel="noopener" aria-label="Om Kulkarni on LinkedIn">LinkedIn</a><p>Co-founder</p></li>
+    <li><span class="pic" data-photo="assets/hasita-cut.webp"><img src="assets/hasita-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Hasita Bommakanti</h3><a class="in" href="https://www.linkedin.com/in/hasita-bommakanti-h/" target="_blank" rel="noopener" aria-label="Hasita Bommakanti on LinkedIn">LinkedIn</a><p>Co-founder</p></li>
   </ul>
 </section>
 
@@ -101,11 +102,11 @@
 
 <footer class="foot">
   <img src="assets/logo.svg" alt="Rabbit Labs" width="159" height="28">
-  <p>© 2026 Rabbit Labs · Pittsburgh, PA</p>
+  <p>© 2026 Rabbit Labs · San Francisco, CA</p>
   <p class="fine">Demo footage: HERO, Blender Studio, CC BY 4.0, drawn by its artists.</p>
 </footer>
 
-<script type="module" src="js/ui.js?v=2"></script>
+<script type="module" src="js/ui.js?v=3"></script>
 <script type="module" src="js/faces.js"></script>
 </body>
 </html>

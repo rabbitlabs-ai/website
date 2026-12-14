@@ -4,7 +4,7 @@ import { ready, hooks } from './main.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const body = document.body, root = document.documentElement;
-const film = $('#film'), sheet = $('#sheet');
+const film = $('#film'), sheet = $('#sheet'), studio = $('#studio');
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 const row = r => $(`.row[data-r="${r}"]`, sheet), cellsOf = r => $('.cells', row(r));
 
@@ -30,8 +30,10 @@ hooks.push(s => {
   if (!built) build();
   const p = s.p, st = s.st;
   for (const m of marks) m.el.classList.toggle('on', p >= m.a && p < m.b);
-  body.classList.toggle('sky', st.light > .5);
-  body.classList.toggle('past', film.getBoundingClientRect().bottom < 70);
+  // the header turns white over the sky and over the navy sheet that follows it
+  const sr = studio.getBoundingClientRect(), navy = sr.top < 60 && sr.bottom > 40;
+  body.classList.toggle('sky', sr.bottom > 40 && (st.light > .5 || navy));
+  body.classList.toggle('past', sr.bottom <= 40);
 
   // the sheet fills in as each pass arrives
   const n = s.cels.length;
@@ -49,3 +51,13 @@ hooks.push(s => {
   sheet.style.setProperty('--ph', clamp(s.fh / 96));
 
 });
+
+// the statement after the film inks in word by word as it comes up the screen
+const say = $('#say');
+say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+const words = $$('span', say);
+const lightUp = () => {
+  const r = say.getBoundingClientRect(), k = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .3));
+  words.forEach((w, i) => w.classList.toggle('lit', i < k * (words.length + 1)));
+};
+addEventListener('scroll', lightUp, { passive: true }); lightUp();
