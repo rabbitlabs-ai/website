@@ -79,16 +79,16 @@ body.sky .sheet [data-r="tween"] .cells i, body.sky .sheet .legend .now { backgr
 .plain > h2 { font-size: clamp(28px, 3vw, 46px); }
 /* the end of the film: the whole shot shrinks into the screen of a drawn laptop */
 #gl { transform-origin: 0 0; }
-.laptop { position: absolute; z-index: 0; right: 9vw; top: 50%; width: min(46vw, 86vh); transform: translateY(-54%); opacity: var(--dock, 0); pointer-events: none; }
-.laptop .lid { position: relative; padding: 1.5% 1.5% 2%; border-radius: 2.6% / 4%; background: var(--ink); }
-.laptop .lid::before { content: ""; position: absolute; left: 50%; top: .75%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #3b5a7c; }
-.laptop .screen { aspect-ratio: var(--ar, 1.6); background: #a9cdcd; }
-.laptop .deck { display: block; width: 119%; margin-left: -9.5%; height: auto; overflow: visible; }
-.laptop::after { content: ""; position: absolute; left: -14%; right: -14%; bottom: -4%; height: 9%; z-index: -1; background: radial-gradient(closest-side, rgba(10, 37, 64, .2), rgba(10, 37, 64, 0)); }
+.laptop { position: absolute; z-index: 0; right: 8vw; top: 50%; width: min(50vw, 94vh); transform: translateY(-54%); opacity: var(--dock, 0); pointer-events: none; filter: drop-shadow(0 34px 38px rgba(10, 37, 64, .22)); }
+.laptop .lid { position: relative; margin: 0 6.5%; padding: 1.6% 1.6% 2.3%; border-radius: 2.4% / 3.6%; background: #0c0d10; box-shadow: 0 0 0 1.5px #9a9da3, inset 0 0 0 1px #2a2c31; }
+.laptop .lid::before { content: ""; position: absolute; left: 50%; top: 0; width: 13%; height: 2.2%; min-height: 7px; margin-left: -6.5%; border-radius: 0 0 6px 6px; background: #0c0d10; z-index: 2; }
+.laptop .screen { aspect-ratio: var(--ar, 1.6); border-radius: 3px; background: #a9cdcd; }
+.laptop .base { position: relative; height: clamp(10px, 1.35vw, 20px); border-radius: 3px 3px 14px 14px / 3px 3px 100% 100%; background: linear-gradient(#f1f2f4, #d5d7db 28%, #a8abb1 78%, #7c7f86); }
+.laptop .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 15%; height: 38%; margin-left: -7.5%; border-radius: 0 0 8px 8px; background: linear-gradient(#8f9299, #c5c7cc); }
 .film .sheet { opacity: calc(1 - var(--dock, 0) * 3); }
 .plain#team { text-align: center; }
 .people { display: grid; max-width: 1040px; margin: clamp(24px, 5vh, 56px) auto 0; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); }
-.people img { width: 100%; height: auto; aspect-ratio: 1; background: var(--ground); }
+.people img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .people h3 { margin-top: 14px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .people p { margin-top: 3px; font-size: 14px; color: rgba(10, 37, 64, .62); }
 .people p a { text-underline-offset: 4px; }
