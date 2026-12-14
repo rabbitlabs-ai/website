@@ -107,8 +107,8 @@ const order = [], _q = new THREE.Vector3(), _t = new THREE.Vector3();
 function update(dt) {
   const p = S.p, t = S.t, wide = S.vw > S.vh * 1.05;
 
-  const run = still ? 0 : ease(span(p, .1, .15));
-  const keysK = span(p, .06, .17), tweenK = span(p, .2, .33);
+  const run = still ? 0 : ease(span(p, .335, .365));   // nothing moves until every drawing is in place
+  const keysK = span(p, .07, .18), tweenK = span(p, .21, .33);
   const brushOn = ease(span(p, .37, .39)), flood = span(p, .42, .5), ink = 1 - ease(span(p, .43, .5));
   const toFilm = easeIO(span(p, .52, .64)), light = ease(span(p, .54, .64)), film_ = ease(span(p, .58, .64));
   const world = span(p, .67, .77), orbit = easeIO(span(p, .8, .94));
@@ -118,10 +118,7 @@ function update(dt) {
   // the shot plays on a loop; before the first scroll it waits on one drawing
   // In the queue the loop stops before the closing close-ups, which were drawn to be cropped by the film frame.
   const len = film_ > .5 ? FILM_END : QUEUE_END + 2;
-  const auto = S.down ? 0 : run;
-  S.fh = qs.has('fh') ? +qs.get('fh') : ((S.fh + dt * H.fps * auto + S.scrub * (1 - toFilm)) % len + len) % len;
-  S.yaw += S.scrub * -.012 * orbit; S.yaw *= S.down ? 1 : Math.pow(.2, dt);
-  S.scrub = 0;
+  S.fh = qs.has('fh') ? +qs.get('fh') : (S.fh + dt * H.fps * run) % len;
   const fr = Math.min(H.start + Math.floor(S.fh), H.end), fi = fr - H.start;
   S.frame = fr;
 
@@ -139,13 +136,13 @@ function update(dt) {
   look(P.wide, F0.clone().add(new THREE.Vector3(tune('cx', wide ? -1.5 : -1), tune('cy', wide ? -9 : -13.5), tune('cz', .9))), sAt, tune('fov', 36));
   mix(P.a, P.hero, P.wide, stackCam);
   mix(P.b, P.a, f0, toFilm);
-  const oy = clamp(.24 + Math.sin(t * .22) * .1 + S.yaw, -.55, .7), od = 17.6;
+  const oy = clamp(.24 + Math.sin(t * .22) * .1 , -.55, .7), od = 17.6;
   look(P.orbit, new THREE.Vector3(Math.sin(oy) * od, -Math.cos(oy) * od, 3.6), _t.set(0, 0, 2.4), 28);
   mix(P.out, P.b, P.orbit, orbit);
 
   // the pointer leans the camera around what it is looking at
   S.sx += (S.mx - S.sx) * Math.min(1, dt * 4); S.sy += (S.my - S.sy) * Math.min(1, dt * 4);
-  const lean = lerp(.07, .02, toFilm) + orbit * .05;
+  const lean = lerp(.035, .012, toFilm) + orbit * .03;
   cam.fov = P.out.fov; cam.aspect = S.vw / S.vh; cam.updateProjectionMatrix();
   const focus = new THREE.Vector3(0, 0, -P.out.d).applyQuaternion(P.out.q).add(P.out.p);
   const qy = new THREE.Quaternion().setFromAxisAngle(UP, -S.sx * lean * 2), right = new THREE.Vector3(1, 0, 0).applyQuaternion(P.out.q);
@@ -167,7 +164,7 @@ function update(dt) {
   let cur = null, kr = 0;
   for (const c of cels) {
     c.ds = ((c.n - fhN) % len + len) % len;
-    c.appear = c.n > QUEUE_END ? 0 : c === heroCel ? 1 : c.key ? span(keysK * (nk + .5) - kr, 0, 1) : span(tweenK * (len + 16) - c.ds, 0, 8);
+    c.appear = c.n > QUEUE_END ? 0 : c === heroCel ? 1 : c.key ? span(keysK * nk - kr, 0, .8) : span(tweenK * (len + 3) - c.ds, 0, 2.2);
     if (c.key) kr++;
     if (c.appear > .02 && c.n <= fhN) cur = c;
   }
@@ -192,7 +189,7 @@ function update(dt) {
       queue(s, _q).add(d.oA);
       const far = 1 - span(s, 16, 40);
       let a = Math.min(c.appear * 4, 1) * far * far * (1 - film_) * (c === cur ? 1 : 1 - span(toFilm, .12, .6));
-      if (past) a *= d.kind === 'line' ? .3 * (1 - gone / 5) : 0;
+      if (past) a = 0;
       if (c.appear < 1) reveal = c.appear * 1.02;
       // in the film
       let b = 0;
@@ -218,7 +215,7 @@ function update(dt) {
       u.uColor.value = isLine || d.kind === 'fx' || flood >= 1 ? 1 : 0;
       u.uScatter.value = c === heroCel ? (1 - intro) * (1 - stackCam) : 0;
       u.uBoil.value = isLine ? ink : 0;
-      u.uRepel.value = lerp(1, .5, toFilm) * (1 - orbit * .6);
+      u.uRepel.value = 0;
       if (u.uInkMix) {
         if (isLine) { u.uInked.value = 1; u.uInkMix.value = ink; u.uInk.value.copy(c.key ? NAVY : BLUE); u.uWidth.value = .92; u.uMinPx.value = .8; }
         else { u.uInkMix.value = 0; u.uWidth.value = d.kind === 'fx' ? 1 : .8; }
@@ -261,11 +258,8 @@ export const hooks = [];
 addEventListener('scroll', measure, { passive: true });
 addEventListener('resize', () => { resize(); measure(); });
 addEventListener('pointermove', e => {
-  if (S.down) S.scrub += (S.px - e.clientX) * .035;    // drag the strip of drawings by hand
   S.px = e.clientX; S.py = e.clientY; S.mx = e.clientX / innerWidth - .5; S.my = e.clientY / innerHeight - .5; S.seen = e.pointerType === 'mouse' || S.seen;
 });
-film.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) { S.down = true; S.px = e.clientX; S.py = e.clientY; document.body.classList.add('grab'); } });
-for (const ev of ['pointerup', 'pointercancel', 'blur']) addEventListener(ev, () => { S.down = false; document.body.classList.remove('grab'); });
 
 export const ready = (async () => {
   H = await loadShot('assets/shot.bin');

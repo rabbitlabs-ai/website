@@ -3,7 +3,6 @@
 :root {
   --ground: #eef1f4; --ink: #0a2540; --blue: #2f7fc1; --paper: #fff;
   --pad: clamp(18px, 3vw, 44px);
-  --wd: 64;                                   /* width of the display type, squashed and stretched by scrolling */
   --ts: min(15.4vw, 20.5svh);                   /* title size */
   --lab: 104px;                               /* label column of the sheet */
 }
@@ -17,9 +16,9 @@ h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 
 /* display type: tall, narrow capitals that come up a line at a time, on twos */
-.title, .beat h2, .big { font-weight: 800; font-stretch: calc(var(--wd) * 1%); text-transform: uppercase; letter-spacing: -.012em; line-height: .86; }
+.title, .beat h2, .big { font-weight: 800; font-stretch: 64%; text-transform: uppercase; letter-spacing: -.012em; line-height: .86; }
 .ln { display: block; overflow: hidden; padding-top: .06em; white-space: nowrap; }
-.ln > span { display: block; transform: translateY(108%); transition: transform .5s steps(7, end); }
+.ln > span { display: block; transform: translateY(108%); transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
 .on .ln > span { transform: none; }
 .ln:nth-child(2) > span { transition-delay: .08s; }
 .ln:nth-child(3) > span { transition-delay: .16s; }
@@ -51,8 +50,7 @@ body.past .talk { background: var(--ink); color: #fff; }
 .film { position: relative; height: 1000vh; touch-action: pan-y; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; transition: background .6s; }
 body.sky .stage { background: #a9cdcd; }
-#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; cursor: grab; }
-body.grab #gl { cursor: grabbing; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 .title { position: absolute; z-index: 0; left: var(--pad); top: 88px; font-size: var(--ts); }
 .aside { position: absolute; z-index: 2; left: var(--pad); top: calc(88px + var(--ts) * 2.76 + 20px); display: flex; align-items: center; gap: 22px; opacity: 0; transition: opacity .4s; pointer-events: none; }
 .aside.on { opacity: 1; pointer-events: auto; }
@@ -75,7 +73,7 @@ body.sky .stage::after { opacity: 1; }
 .sheet .row.live .lab { opacity: 1; }
 .sheet .cells { position: relative; flex: 1; height: 100%; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat; background-blend-mode: normal; }
 .sheet .cells { --line: color-mix(in srgb, currentColor 16%, transparent); background-image: linear-gradient(var(--line), var(--line)); }
-.sheet .cells i { position: absolute; top: 0; bottom: 0; background: currentColor; transform: scaleY(0); transition: transform .2s steps(3, end); }
+.sheet .cells i { position: absolute; top: 0; bottom: 0; background: currentColor; transform: scaleY(0); transition: transform .25s ease; }
 .sheet .cells i.on { transform: none; }
 .sheet [data-r="tween"] .cells i { background: var(--blue); }
 .sheet .soon .cells i { background: repeating-linear-gradient(135deg, currentColor 0 1.2px, transparent 1.2px 3.4px); box-shadow: inset 0 0 0 1px currentColor; }

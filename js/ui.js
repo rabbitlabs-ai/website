@@ -43,7 +43,7 @@ function build() {
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) e.target.classList.add('on'); }, { threshold: .35 });
 $$('.big').forEach(el => io.observe(el));
 
-let lastY = scrollY, vel = 0, cx = -100, cy = -100;
+let cx = -100, cy = -100;
 hooks.push(s => {
   if (!s.cels.length) return;
   if (!built) build();
@@ -68,15 +68,10 @@ hooks.push(s => {
   sheet.style.setProperty('--ph', clamp(s.fh / 96));
   fno.textContent = 'f ' + String(s.frame).padStart(3, '0');
 
-  // squash and stretch: the display type widens with the speed of the scroll
-  vel += ((scrollY - lastY) - vel) * .18; lastY = scrollY;
-  root.style.setProperty('--wd', (64 + clamp(Math.abs(vel) / 3, 0, 26)).toFixed(1));
-
   // cursor ring; during the colour pass it is the size of the brush
   cx += (s.px - cx) * .3; cy += (s.py - cy) * .3;
   cursor.style.transform = `translate(${cx}px,${cy}px)`;
   const brush = st.brushOn > .5 && st.flood < .25;
   cursor.style.setProperty('--r', brush ? Math.round(s.vh * .4) + 'px' : '26px');
-  cursor.firstElementChild.dataset.l = s.down ? '' : st.run > .5 && st.brushOn < .5 || st.orbit > .5 ? 'drag' : '';
-  cursor.classList.toggle('off', !s.seen || st.flood >= .25 && st.flood < 1);
+  cursor.classList.toggle('off', !s.seen || !brush);
 });
