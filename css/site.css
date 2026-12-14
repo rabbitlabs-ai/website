@@ -4,7 +4,7 @@
   --ground: #eef1f4; --ink: #0a2540; --blue: #2f7fc1; --paper: #fff;
   --pad: clamp(18px, 3vw, 44px);
   --wd: 64;                                   /* width of the display type, squashed and stretched by scrolling */
-  --ts: min(15.4vw, 23svh);                   /* title size */
+  --ts: min(15.4vw, 20.5svh);                   /* title size */
   --lab: 104px;                               /* label column of the sheet */
 }
 * { box-sizing: border-box; }
