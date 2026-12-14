@@ -14,13 +14,8 @@
 <meta name="theme-color" content="#eef1f4">
 <link rel="canonical" href="https://rabbitlab.ai/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Funnel+Display:wght@500&family=Funnel+Sans:wght@400;500&family=Syne:wght@600&display=swap">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 
@@ -48,33 +43,38 @@
     </div>
 
     <div class="beat" data-a="0.1" data-b="0.245">
-      <span class="tag">The keys</span>
       <h2>A shot starts as a handful of key poses.</h2>
       <p>This one has eight. They carry the acting and the timing, and they stay with your animators.</p>
     </div>
     <div class="beat" data-a="0.265" data-b="0.485">
-      <span class="tag">The in-betweens</span>
       <h2>Everything between the keys is drawn by our first model.</h2>
       <p>Most of the drawings in a shot are in-betweens. The model draws each one in under a second on a laptop, as lines an animator can fix or retake.</p>
     </div>
     <div class="beat" data-a="0.505" data-b="0.6">
-      <span class="tag">In the works</span>
       <h2>Colour comes next.</h2>
       <p>Flat colour that follows the line from drawing to drawing.</p>
     </div>
     <div class="beat sky" data-a="0.66" data-b="0.85">
-      <span class="tag">In the works</span>
       <h2>Then shadow, line weight and the world around the character.</h2>
       <p>One model for each pass of the 2D pipeline.</p>
     </div>
 
     <div class="beat" data-a="0.9" data-b="2">
-      <span class="tag">In your studio</span>
-      <h2>All of it runs on a laptop in your building.</h2>
-      <p>An in-between takes under a second. Your drawings stay on your machines and are never used for training without your permission. What comes back is vector line your animators can edit.</p>
+      <h2>It all runs on a laptop in your studio.</h2>
+      <p>Under a second per in-between. Your drawings never leave your machines, and are never used for training without your permission.</p>
       <a class="go" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: film">Talk to us</a>
     </div>
-    <div class="laptop" id="laptop" aria-hidden="true"><div class="lid"><div class="screen" id="screen"></div></div><div class="base"></div></div>
+    <div class="laptop" id="laptop" aria-hidden="true">
+      <div class="lid"><div class="screen" id="screen"></div></div>
+      <svg class="deck" viewBox="0 0 1000 84" fill="none" stroke="#0a2540" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M80 1.5H920L997 60H3Z" fill="#fff"/>
+        <path d="M152 9H848L886 38H114Z" fill="#0a2540" fill-opacity=".07" stroke-width="1.5"/>
+        <path d="M143 16H857M133 23.5H867M123 31H877" stroke-width="1" opacity=".45"/>
+        <path d="M405 44H595L607 56H393Z" stroke-width="1.5"/>
+        <rect x="3" y="60" width="994" height="15" rx="7.5" fill="#fff"/>
+        <path d="M440 60.5q0 6 8 6h104q8 0 8-6" stroke-width="1.5"/>
+      </svg>
+    </div>
 
     <div class="sheet" id="sheet" aria-hidden="true">
       <div class="row" data-r="key"><span class="lab">Key</span><div class="cells"></div></div>
@@ -90,9 +90,9 @@
 <section class="plain" id="team">
   <h2>Team</h2>
   <ul class="people">
-    <li><span class="pic" data-photo="assets/rithwick-cut.webp"><img src="assets/rithwick-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Rithwick Sethi</h3><a class="in" href="https://www.linkedin.com/in/rithwicksethi/" target="_blank" rel="noopener" aria-label="Rithwick Sethi on LinkedIn">LinkedIn</a><p>Co-founder, CEO</p></li>
-    <li><span class="pic" data-photo="assets/om-cut.webp"><img src="assets/om-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Om Kulkarni</h3><a class="in" href="https://www.linkedin.com/in/kulkarni-om/" target="_blank" rel="noopener" aria-label="Om Kulkarni on LinkedIn">LinkedIn</a><p>Co-founder</p></li>
-    <li><span class="pic" data-photo="assets/hasita-cut.webp"><img src="assets/hasita-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Hasita Bommakanti</h3><a class="in" href="https://www.linkedin.com/in/hasita-bommakanti-h/" target="_blank" rel="noopener" aria-label="Hasita Bommakanti on LinkedIn">LinkedIn</a><p>Co-founder</p></li>
+    <li><img src="assets/rithwick-line.webp" alt="Line drawing of Rithwick Sethi" width="900" height="900" loading="lazy"><h3>Rithwick Sethi</h3><p>Co-founder, CEO · <a href="https://www.linkedin.com/in/rithwicksethi/" target="_blank" rel="noopener">LinkedIn</a></p></li>
+    <li><img src="assets/om-line.webp" alt="Line drawing of Om Kulkarni" width="900" height="900" loading="lazy"><h3>Om Kulkarni</h3><p>Co-founder · <a href="https://www.linkedin.com/in/kulkarni-om/" target="_blank" rel="noopener">LinkedIn</a></p></li>
+    <li><img src="assets/hasita-line.webp" alt="Line drawing of Hasita Bommakanti" width="900" height="900" loading="lazy"><h3>Hasita Bommakanti</h3><p>Co-founder · <a href="https://www.linkedin.com/in/hasita-bommakanti-h/" target="_blank" rel="noopener">LinkedIn</a></p></li>
   </ul>
 </section>
 
@@ -108,7 +108,6 @@
   <p class="fine">Demo footage: HERO, Blender Studio, CC BY 4.0, drawn by its artists.</p>
 </footer>
 
-<script type="module" src="js/ui.js?v=4"></script>
-<script type="module" src="js/faces.js"></script>
+<script type="module" src="js/ui.js?v=5"></script>
 </body>
 </html>

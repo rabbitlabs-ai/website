@@ -56,26 +56,3 @@ hooks.push(s => {
   sheet.style.setProperty('--ph', clamp(s.fh / 96));
 
 });
-
-// try typefaces on the live page: open the site with ?fonts
-const FACES = [
-  ['Cabinet', "'Cabinet Grotesk'", "'Cabinet Grotesk'", 500, '-.03em'],
-  ['Clash', "'Clash Display'", 'Switzer', 500, '-.02em'],
-  ['Funnel', "'Funnel Display'", "'Funnel Sans'", 500, '-.03em'],
-  ['Syne', 'Syne', 'Switzer', 600, '-.04em'],
-  ['Zodiak', 'Zodiak', 'Switzer', 400, '-.025em'],
-  ['Fraunces', 'Fraunces', 'Switzer', 400, '-.03em'],
-];
-const setFace = i => {
-  const f = FACES[i] || FACES[0];
-  for (const [k, v] of [['--hf', f[1]], ['--bf', f[2]], ['--hw', f[3]], ['--ht', f[4]]]) root.style.setProperty(k, v);
-  try { localStorage.setItem('face', i); } catch {}
-  $$('.fonts button').forEach((b, j) => b.classList.toggle('on', j === i));
-};
-if (new URLSearchParams(location.search).has('fonts')) {
-  const bar = document.createElement('div'); bar.className = 'fonts';
-  FACES.forEach((f, i) => { const b = document.createElement('button'); b.textContent = `${i + 1} ${f[0]}`; b.onclick = () => setFace(i); bar.append(b); });
-  body.append(bar);
-  let saved = 0; try { saved = +localStorage.getItem('face') || 0; } catch {}
-  setFace(saved);
-}
