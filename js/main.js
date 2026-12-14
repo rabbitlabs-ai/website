@@ -113,7 +113,7 @@ function update(dt) {
   const keysK = span(p, .1, .22), tweenK = span(p, .26, .4);
   const flood = ease(span(p, .5, .58)), ink = 1 - ease(span(p, .5, .58));
   const toFilm = easeIO(span(p, .6, .72)), light = ease(span(p, .62, .72)), film_ = ease(span(p, .66, .72));
-  const world = span(p, .74, .84), orbit = easeIO(span(p, .86, .97));
+  const world = span(p, .74, .84), orbit = 0, dock = easeIO(span(p, .87, .97));
   const stackCam = easeIO(span(p, .06, .18));
   const intro = easeOut(clamp(S.intro));
 
@@ -229,7 +229,7 @@ function update(dt) {
   order.sort((a, b) => (a.front - b.front) || (a.cel === b.cel ? a.sub - b.sub : b.cel.ds - a.cel.ds) );
   order.forEach((d, i) => d.meshes.forEach((m, j) => { m.renderOrder = 10 + i * 4 + j; }));
 
-  Object.assign(S.st, { run, keysK, tweenK, flood, light, world, orbit, toFilm, film: film_, len });
+  Object.assign(S.st, { dock, run, keysK, tweenK, flood, light, world, orbit, toFilm, film: film_, len });
   S.cels = cels;
   set.update(fi, world, light);
 }

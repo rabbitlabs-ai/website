@@ -14,15 +14,16 @@
 <meta name="theme-color" content="#eef1f4">
 <link rel="canonical" href="https://rabbitlab.ai/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/aspekta-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=clash-display@500&f[]=switzer@400,500,600&f[]=zodiak@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Funnel+Display:wght@500&family=Funnel+Sans:wght@400;500&family=Syne:wght@600&display=swap">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 
 <header class="head">
   <a class="brand" href="#top" aria-label="Rabbit Labs"><img src="assets/logo.svg" alt="Rabbit Labs" width="159" height="28"></a>
   <nav aria-label="Sections">
-    <a href="#studio">For studios</a>
     <a href="#team">Team</a>
     <a class="talk" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: nav">Talk to us</a>
   </nav>
@@ -58,11 +59,19 @@
       <h2>Colour comes next.</h2>
       <p>Flat colour that follows the line from drawing to drawing.</p>
     </div>
-    <div class="beat sky" data-a="0.66" data-b="2">
+    <div class="beat sky" data-a="0.66" data-b="0.85">
       <span class="tag">In the works</span>
       <h2>Then shadow, line weight and the world around the character.</h2>
       <p>One model for each pass of the 2D pipeline.</p>
     </div>
+
+    <div class="beat" data-a="0.9" data-b="2">
+      <span class="tag">In your studio</span>
+      <h2>All of it runs on a laptop in your building.</h2>
+      <p>An in-between takes under a second. Your drawings stay on your machines and are never used for training without your permission. What comes back is vector line your animators can edit.</p>
+      <a class="go" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: film">Talk to us</a>
+    </div>
+    <div class="laptop" id="laptop" aria-hidden="true"><div class="lid"><div class="screen" id="screen"></div></div><div class="base"></div></div>
 
     <div class="sheet" id="sheet" aria-hidden="true">
       <div class="row" data-r="key"><span class="lab">Key</span><div class="cells"></div></div>
@@ -73,16 +82,6 @@
       <div class="foot"><span class="legend"><i class="now"></i>working today<i class="later"></i>in the works</span></div>
     </div>
   </div>
-</section>
-
-<section class="studio" id="studio">
-  <p class="say" id="say">Built to sit inside a studio. It runs on your own machines, draws an in-between in under a second, and hands back lines your animators can edit. Your drawings are never used for training without your permission.</p>
-  <dl class="spec">
-    <div><dt>Where it runs</dt><dd>Locally, on your hardware. A laptop is enough for in-betweening.</dd></div>
-    <div><dt>Speed</dt><dd>Under a second per in-between.</dd></div>
-    <div><dt>Output</dt><dd>Vector line. Fix one line and keep the frame.</dd></div>
-    <div><dt>Your art</dt><dd>Stays in your building. Never used for training without your permission.</dd></div>
-  </dl>
 </section>
 
 <section class="plain" id="team">
@@ -106,7 +105,7 @@
   <p class="fine">Demo footage: HERO, Blender Studio, CC BY 4.0, drawn by its artists.</p>
 </footer>
 
-<script type="module" src="js/ui.js?v=3"></script>
+<script type="module" src="js/ui.js?v=4"></script>
 <script type="module" src="js/faces.js"></script>
 </body>
 </html>

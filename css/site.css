@@ -1,13 +1,13 @@
-@font-face { font-family: Aspekta; src: url(../assets/fonts/aspekta-var.woff2) format('woff2'); font-weight: 50 1000; font-display: swap; }
 
 :root {
   --ground: #eef1f4; --ink: #0a2540; --blue: #2f7fc1; --paper: #fff;
   --pad: clamp(18px, 3vw, 44px);
+  --hf: 'Cabinet Grotesk'; --bf: 'Cabinet Grotesk'; --hw: 500; --ht: -.03em;      /* heading face, body face, heading weight and tracking */
   --lab: 104px;                               /* label column of the sheet */
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.45 Aspekta, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.45 var(--bf), system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
@@ -31,7 +31,7 @@ body.past .head nav a:not(.talk) { color: var(--ink); }
 body.past .talk { background: var(--ink); color: #fff; }
 
 /* the film */
-.film { position: relative; height: 520vh; touch-action: pan-y; }
+.film { position: relative; height: 560vh; touch-action: pan-y; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; transition: background .6s; }
 body.sky .stage { background: #a9cdcd; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
@@ -40,7 +40,7 @@ body.sky .stage { background: #a9cdcd; }
 .beat { position: absolute; z-index: 2; left: var(--pad); top: clamp(92px, 15vh, 150px); width: min(34rem, 44vw); opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .6s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
 .beat.on { opacity: 1; transform: none; }
 .beat.on a { pointer-events: auto; }
-.beat h1, .beat h2 { font-weight: 450; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.beat h1, .beat h2, .plain > h2 { font-family: var(--hf), system-ui, sans-serif; font-weight: var(--hw); letter-spacing: var(--ht); line-height: 1.02; text-wrap: balance; }
 .beat h1 { font-size: clamp(38px, 4.5vw, 72px); }
 .beat h2 { font-size: clamp(28px, 3vw, 46px); }
 .beat p { margin-top: 18px; max-width: 30em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; opacity: .8; }
@@ -76,17 +76,18 @@ body.sky .sheet [data-r="tween"] .cells i, body.sky .sheet .legend .now { backgr
 /* the rest of the page */
 .plain { position: relative; z-index: 3; background: var(--paper); padding: clamp(70px, 13vh, 150px) var(--pad); }
 .plain + .plain { padding-top: 0; }
-.plain > h2 { font-size: clamp(28px, 3vw, 46px); font-weight: 450; letter-spacing: -.035em; line-height: 1.04; }
-/* after the film: a navy sheet cuts across the sky on a slant, and its statement inks in word by word */
-.studio { --sl: 22vw; position: relative; z-index: 3; margin-top: calc(var(--sl) * -1); padding: calc(var(--sl) + clamp(60px, 12vh, 140px)) var(--pad) clamp(70px, 13vh, 150px); background: var(--ink); color: #fff; clip-path: polygon(0 var(--sl), 100% 0, 100% 100%, 0 100%); }
-.say { max-width: 22em; font-size: clamp(28px, 4.1vw, 68px); font-weight: 450; letter-spacing: -.035em; line-height: 1.06; }
-.say span { opacity: .16; transition: opacity .35s; }
-.say span.lit { opacity: 1; }
-.spec { margin: clamp(50px, 10vh, 120px) 0 0; max-width: 980px; margin-left: auto; }
-.spec div { display: grid; grid-template-columns: 11em 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .22); }
-.spec dt { font-size: 14px; opacity: .6; }
-.spec dd { margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; }
-.studio + .plain { padding-top: clamp(70px, 13vh, 150px); }
+.plain > h2 { font-size: clamp(28px, 3vw, 46px); }
+/* the end of the film: the whole shot shrinks into the screen of a drawn laptop */
+#gl { transform-origin: 0 0; }
+.laptop { position: absolute; z-index: 0; right: 7vw; top: 50%; width: min(50vw, 92vh); transform: translateY(-52%); opacity: var(--dock, 0); pointer-events: none; }
+.laptop .lid { padding: 1.4%; border: 2.5px solid var(--ink); border-radius: 14px 14px 0 0; background: var(--paper); }
+.laptop .screen { aspect-ratio: var(--ar, 1.6); background: #a9cdcd; }
+.laptop .base { position: relative; height: 15px; margin: 0 -7%; border: 2.5px solid var(--ink); border-top-width: 0; border-radius: 0 0 16px 16px; background: var(--paper); box-shadow: inset 0 2.5px 0 var(--ink); }
+.laptop .base::after { content: ""; position: absolute; left: 50%; top: 2.5px; width: 13%; height: 5px; margin-left: -6.5%; border: 2.5px solid var(--ink); border-top: 0; border-radius: 0 0 7px 7px; }
+.film .sheet { opacity: calc(1 - var(--dock, 0) * 3); }
+.fonts { position: fixed; z-index: 90; left: 12px; bottom: 12px; display: flex; gap: 4px; padding: 5px; background: #fff; border: 1px solid var(--ink); border-radius: 10px; font: 12px system-ui; }
+.fonts button { padding: 6px 9px; border: 0; border-radius: 6px; background: none; font: inherit; cursor: pointer; }
+.fonts button.on { background: var(--ink); color: #fff; }
 .people { display: grid; max-width: 980px; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 40px); margin-top: clamp(24px, 5vh, 56px); }
 .people .pic { position: relative; display: block; }
 .people img { width: 100%; height: auto; }
@@ -116,7 +117,7 @@ footer.foot .fine { font-size: 10px; opacity: .38; }
   .stage::after { width: 100%; height: 55%; bottom: auto; background: linear-gradient(rgba(10, 37, 64, .5), rgba(10, 37, 64, 0)); }
   .backed { bottom: calc(var(--pad) + 96px); }
   .sheet .lab { font-size: 9.5px; }
-  .spec div { grid-template-columns: 1fr; gap: 4px; }
+  .laptop { right: 6vw; left: 6vw; width: auto; top: auto; bottom: 14vh; transform: none; }
   .people { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

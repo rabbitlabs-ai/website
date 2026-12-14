@@ -4,7 +4,7 @@ import { ready, hooks } from './main.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const body = document.body, root = document.documentElement;
-const film = $('#film'), sheet = $('#sheet'), studio = $('#studio');
+const film = $('#film'), sheet = $('#sheet'), gl = $('#gl'), stage = gl.parentNode, screen_ = $('#screen');
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 const row = r => $(`.row[data-r="${r}"]`, sheet), cellsOf = r => $('.cells', row(r));
 
@@ -30,10 +30,15 @@ hooks.push(s => {
   if (!built) build();
   const p = s.p, st = s.st;
   for (const m of marks) m.el.classList.toggle('on', p >= m.a && p < m.b);
-  // the header turns white over the sky and over the navy sheet that follows it
-  const sr = studio.getBoundingClientRect(), navy = sr.top < 60 && sr.bottom > 40;
-  body.classList.toggle('sky', sr.bottom > 40 && (st.light > .5 || navy));
-  body.classList.toggle('past', sr.bottom <= 40);
+  body.classList.toggle('sky', st.light > .5 && st.dock < .35);
+  body.classList.toggle('past', film.getBoundingClientRect().bottom < 70);
+
+  // at the end the canvas shrinks into the laptop's screen
+  const sc = screen_.getBoundingClientRect(), stg = gl.parentNode.getBoundingClientRect(), k = st.dock;
+  root.style.setProperty('--ar', (s.vw / s.vh).toFixed(4));
+  stage.style.setProperty('--dock', k.toFixed(3));
+  const z = 1 + (sc.width / s.vw - 1) * k;
+  gl.style.transform = k > 0 ? `translate(${(sc.left - stg.left) * k}px,${(sc.top - stg.top) * k}px) scale(${z})` : '';
 
   // the sheet fills in as each pass arrives
   const n = s.cels.length;
@@ -52,12 +57,25 @@ hooks.push(s => {
 
 });
 
-// the statement after the film inks in word by word as it comes up the screen
-const say = $('#say');
-say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
-const words = $$('span', say);
-const lightUp = () => {
-  const r = say.getBoundingClientRect(), k = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .3));
-  words.forEach((w, i) => w.classList.toggle('lit', i < k * (words.length + 1)));
+// try typefaces on the live page: open the site with ?fonts
+const FACES = [
+  ['Cabinet', "'Cabinet Grotesk'", "'Cabinet Grotesk'", 500, '-.03em'],
+  ['Clash', "'Clash Display'", 'Switzer', 500, '-.02em'],
+  ['Funnel', "'Funnel Display'", "'Funnel Sans'", 500, '-.03em'],
+  ['Syne', 'Syne', 'Switzer', 600, '-.04em'],
+  ['Zodiak', 'Zodiak', 'Switzer', 400, '-.025em'],
+  ['Fraunces', 'Fraunces', 'Switzer', 400, '-.03em'],
+];
+const setFace = i => {
+  const f = FACES[i] || FACES[0];
+  for (const [k, v] of [['--hf', f[1]], ['--bf', f[2]], ['--hw', f[3]], ['--ht', f[4]]]) root.style.setProperty(k, v);
+  try { localStorage.setItem('face', i); } catch {}
+  $$('.fonts button').forEach((b, j) => b.classList.toggle('on', j === i));
 };
-addEventListener('scroll', lightUp, { passive: true }); lightUp();
+if (new URLSearchParams(location.search).has('fonts')) {
+  const bar = document.createElement('div'); bar.className = 'fonts';
+  FACES.forEach((f, i) => { const b = document.createElement('button'); b.textContent = `${i + 1} ${f[0]}`; b.onclick = () => setFace(i); bar.append(b); });
+  body.append(bar);
+  let saved = 0; try { saved = +localStorage.getItem('face') || 0; } catch {}
+  setFace(saved);
+}
