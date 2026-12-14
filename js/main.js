@@ -107,12 +107,14 @@ const order = [], _q = new THREE.Vector3(), _t = new THREE.Vector3();
 function update(dt) {
   const p = S.p, t = S.t, wide = S.vw > S.vh * 1.05;
 
-  const run = still ? 0 : ease(span(p, .335, .365));   // nothing moves until every drawing is in place
-  const keysK = span(p, .07, .18), tweenK = span(p, .21, .33);
-  const brushOn = ease(span(p, .37, .39)), flood = span(p, .42, .5), ink = 1 - ease(span(p, .43, .5));
-  const toFilm = easeIO(span(p, .52, .64)), light = ease(span(p, .54, .64)), film_ = ease(span(p, .58, .64));
-  const world = span(p, .67, .77), orbit = easeIO(span(p, .8, .94));
-  const stackCam = easeIO(span(p, .05, .17));
+  // On the opening screen the shot plays as line art. It holds still while the keys and in-betweens arrive, then plays again.
+  const solo = 1 - span(p, .04, .08);
+  const run = still ? 0 : Math.max(solo > 0 ? 1 : 0, ease(span(p, .4, .43)));
+  const keysK = span(p, .1, .22), tweenK = span(p, .26, .4);
+  const flood = ease(span(p, .5, .58)), ink = 1 - ease(span(p, .5, .58));
+  const toFilm = easeIO(span(p, .6, .72)), light = ease(span(p, .62, .72)), film_ = ease(span(p, .66, .72));
+  const world = span(p, .74, .84), orbit = easeIO(span(p, .86, .97));
+  const stackCam = easeIO(span(p, .06, .18));
   const intro = easeOut(clamp(S.intro));
 
   // the shot plays on a loop; before the first scroll it waits on one drawing
@@ -129,11 +131,11 @@ function update(dt) {
     S.track.lerp(S.cur ? S.cur.c : F0, Math.min(1, dt * 3.5));
     look(f0, f0.p.clone(), S.track.clone().add(_t.set(0, 0, -.4)), 36);
   }
-  const hs = 2.6, hd = hs / (2 * tanV(26)) * (wide ? 1.6 : 2.1);
-  const heroAt = F0.clone().add(new THREE.Vector3(wide ? -hs * .62 : 0, 0, wide ? -.32 : .45));
+  const hs = 2.6, hd = hs / (2 * tanV(26)) * (wide ? 1.75 : 2.1);
+  const heroAt = F0.clone().add(new THREE.Vector3(wide ? -hs * .82 : 0, 0, wide ? -.1 : .45));
   look(P.hero, heroAt.clone().add(new THREE.Vector3(wide ? .5 : 0, -hd, .1)), heroAt, 26);
-  const sAt = F0.clone().add(new THREE.Vector3(tune('ax', wide ? 3.3 : 1.7), tune('ay', 3), tune('az', wide ? .5 : .1)));
-  look(P.wide, F0.clone().add(new THREE.Vector3(tune('cx', wide ? -1.5 : -1), tune('cy', wide ? -9 : -13.5), tune('cz', .9))), sAt, tune('fov', 36));
+  const sAt = F0.clone().add(new THREE.Vector3(tune('ax', wide ? 2.5 : 1.7), tune('ay', 3), tune('az', wide ? 1.05 : .1)));
+  look(P.wide, F0.clone().add(new THREE.Vector3(tune('cx', wide ? -1.5 : -1), tune('cy', wide ? -10.6 : -13.5), tune('cz', .9))), sAt, tune('fov', 36));
   mix(P.a, P.hero, P.wide, stackCam);
   mix(P.b, P.a, f0, toFilm);
   const oy = clamp(.24 + Math.sin(t * .22) * .1 , -.55, .7), od = 17.6;
@@ -156,15 +158,15 @@ function update(dt) {
   // with no pointer yet (touch, or a mouse that has not moved) the brush wanders on its own
   const bx = S.seen ? S.px : S.vw * (.5 + .3 * Math.sin(t * .9)), by = S.seen ? S.py : S.vh * (.5 + .25 * Math.sin(t * 1.3));
   shared.uBrush.value.set(bx * S.dpr, (S.vh - by) * S.dpr);
-  shared.uBrushOn.value = brushOn;
-  shared.uBrushR.value = S.dpr * S.vh * (.2 + Math.pow(flood, 1.6) * 2.4) * brushOn;
+  shared.uBrushOn.value = 0;
+  shared.uBrushR.value = S.dpr * S.vh * (.2 + Math.pow(flood, 1.6) * 2.4) ;
 
   // which drawings exist yet, and which one is at the front
   const nk = KEYS.length, fhN = S.fh + H.start;
   let cur = null, kr = 0;
   for (const c of cels) {
     c.ds = ((c.n - fhN) % len + len) % len;
-    c.appear = c.n > QUEUE_END ? 0 : c === heroCel ? 1 : c.key ? span(keysK * nk - kr, 0, .8) : span(tweenK * (len + 3) - c.ds, 0, 2.2);
+    c.appear = c.n > QUEUE_END ? 0 : c === heroCel || solo > 0 ? 1 : c.key ? span(keysK * nk - kr, 0, .8) : span(tweenK * (len + 3) - c.ds, 0, 2.2);
     if (c.key) kr++;
     if (c.appear > .02 && c.n <= fhN) cur = c;
   }
@@ -189,7 +191,7 @@ function update(dt) {
       queue(s, _q).add(d.oA);
       const far = 1 - span(s, 16, 40);
       let a = Math.min(c.appear * 4, 1) * far * far * (1 - film_) * (c === cur ? 1 : 1 - span(toFilm, .12, .6));
-      if (past) a = 0;
+      if (past || solo > 0 && c !== cur) a = 0;
       if (c.appear < 1) reveal = c.appear * 1.02;
       // in the film
       let b = 0;
@@ -212,12 +214,12 @@ function update(dt) {
       // solid blacks in the line drawing wait for the colour pass
       u.uAlpha.value = isLine && m === d.fill ? alpha * (1 - ink) : alpha; u.uReveal.value = reveal;
       u.uLight.value = light * 1.01;
-      u.uColor.value = isLine || d.kind === 'fx' || flood >= 1 ? 1 : 0;
-      u.uScatter.value = c === heroCel ? (1 - intro) * (1 - stackCam) : 0;
+      u.uColor.value = isLine || d.kind === 'fx' ? 1 : flood;
+      u.uScatter.value = (1 - intro) * (1 - stackCam);
       u.uBoil.value = 0;
       u.uRepel.value = 0;
       if (u.uInkMix) {
-        if (isLine) { u.uInked.value = 1; u.uInkMix.value = ink; u.uInk.value.copy(c.key ? NAVY : BLUE); u.uWidth.value = .92; u.uMinPx.value = .8; }
+        if (isLine) { u.uInked.value = 1; u.uInkMix.value = ink; u.uInk.value.copy(c.key || solo > 0 ? NAVY : BLUE); u.uWidth.value = .92; u.uMinPx.value = .8; }
         else { u.uInkMix.value = 0; u.uWidth.value = d.kind === 'fx' ? 1 : .8; }
       }
     }
@@ -227,7 +229,7 @@ function update(dt) {
   order.sort((a, b) => (a.front - b.front) || (a.cel === b.cel ? a.sub - b.sub : b.cel.ds - a.cel.ds) );
   order.forEach((d, i) => d.meshes.forEach((m, j) => { m.renderOrder = 10 + i * 4 + j; }));
 
-  Object.assign(S.st, { run, keysK, tweenK, brushOn, flood, light, world, orbit, toFilm, film: film_, len });
+  Object.assign(S.st, { run, keysK, tweenK, flood, light, world, orbit, toFilm, film: film_, len });
   S.cels = cels;
   set.update(fi, world, light);
 }

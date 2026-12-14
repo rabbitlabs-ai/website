@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rabbit Labs · Foundational AI models for animation</title>
-<meta name="description" content="Rabbit Labs builds foundational AI models for animation.">
-<meta property="og:title" content="Rabbit Labs · Foundational AI models for animation">
-<meta property="og:description" content="Rabbit Labs builds foundational AI models for animation.">
+<title>Rabbit Labs · Foundational AI models for 2D animation</title>
+<meta name="description" content="Rabbit Labs builds AI models for 2D animation studios. Your animators draw the key poses and our first model draws the frames between them, as editable vector lines.">
+<meta property="og:title" content="Rabbit Labs · Foundational AI models for 2D animation">
+<meta property="og:description" content="Your animators draw the key poses. Our first model draws the frames between them, as editable vector lines.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rabbitlab.ai/">
 <meta property="og:image" content="https://rabbitlab.ai/assets/og.jpg">
@@ -15,14 +15,14 @@
 <link rel="canonical" href="https://rabbitlab.ai/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 
 <header class="head">
   <a class="brand" href="#top" aria-label="Rabbit Labs"><img src="assets/logo.svg" alt="Rabbit Labs" width="159" height="28"></a>
   <nav aria-label="Sections">
-    <a href="#yours">Stays yours</a>
+    <a href="#studio">For studios</a>
     <a href="#team">Team</a>
     <a class="talk" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: nav">Talk to us</a>
   </nav>
@@ -31,39 +31,37 @@
 <main id="top">
 <section class="film" id="film">
   <div class="stage">
-    <h1 class="title" data-a="-1" data-b="0.05" aria-label="Foundational AI models for animation.">
-      <span class="ln"><span>Foundational</span></span>
-      <span class="ln"><span>AI models for</span></span>
-      <span class="ln"><span>animation.</span></span>
-    </h1>
     <canvas id="gl" aria-label="A hand-drawn shot of a man leaping from an aircraft, taken apart drawing by drawing and put back together"></canvas>
 
-    <div class="beat" data-a="0.07" data-b="0.185">
-      <h2><span class="ln"><span>An animator draws</span></span><span class="ln"><span>the poses that matter.</span></span></h2>
+    <div class="beat hero" data-a="-1" data-b="0.045">
+      <h1>Foundational AI models for 2D animation.</h1>
+      <p>Your animators draw the key poses. Our models draw the frames between them, as vector lines your team can still edit.</p>
+      <a class="go" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: hero">Talk to us</a>
     </div>
-    <div class="beat" data-a="0.21" data-b="0.35">
-      <h2><span class="ln"><span>Our first model draws</span></span><span class="ln"><span>everything between them.</span></span></h2>
-      <p>As lines your animators can still edit. Under a second a drawing, on a laptop.</p>
-    </div>
-    <div class="beat" data-a="0.375" data-b="0.505">
-      <h2><span class="ln"><span>Then colour.</span></span></h2>
-      <p class="mouse">Move your cursor over the drawings.</p>
-    </div>
-    <div class="beat sky" data-a="0.59" data-b="0.66">
-      <h2><span class="ln"><span>Then shadow, light</span></span><span class="ln"><span>and line weight.</span></span></h2>
-    </div>
-    <div class="beat sky" data-a="0.675" data-b="0.79">
-      <h2><span class="ln"><span>Then everything</span></span><span class="ln"><span>around the character.</span></span></h2>
-    </div>
-    <div class="beat sky" data-a="0.82" data-b="2">
-      <h2><span class="ln"><span>We are building a model</span></span><span class="ln"><span>for each of these passes.</span></span></h2>
-      <p><a class="go" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: film">Talk to us</a></p>
+    <div class="backed" data-a="-1" data-b="0.045">
+      <span>Backed by</span>
+      <img src="assets/a16z-speedrun.svg" alt="a16z speedrun" width="203" height="28">
     </div>
 
-    <div class="aside" data-a="-1" data-b="0.05">
-      <p>We are Rabbit Labs, a small team building AI models for 2D animation studios.</p>
-      <a class="go" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: hero">Talk to us</a>
-      <p class="backed">Backed by <b>a16z speedrun</b></p>
+    <div class="beat" data-a="0.1" data-b="0.245">
+      <span class="tag">The keys</span>
+      <h2>A shot starts as a handful of key poses.</h2>
+      <p>This one has eight. They carry the acting and the timing, and they stay with your animators.</p>
+    </div>
+    <div class="beat" data-a="0.265" data-b="0.485">
+      <span class="tag">The in-betweens</span>
+      <h2>Everything between the keys is drawn by our first model.</h2>
+      <p>Most of the drawings in a shot are in-betweens. The model draws each one in under a second on a laptop, as lines an animator can fix or retake.</p>
+    </div>
+    <div class="beat" data-a="0.505" data-b="0.6">
+      <span class="tag">In the works</span>
+      <h2>Colour comes next.</h2>
+      <p>Flat colour that follows the line from drawing to drawing.</p>
+    </div>
+    <div class="beat sky" data-a="0.66" data-b="2">
+      <span class="tag">In the works</span>
+      <h2>Then shadow, line weight and the world around the character.</h2>
+      <p>One model for each pass of the 2D pipeline.</p>
     </div>
 
     <div class="sheet" id="sheet" aria-hidden="true">
@@ -72,22 +70,22 @@
       <div class="row soon" data-r="colour"><span class="lab">Colour</span><div class="cells"></div></div>
       <div class="row soon" data-r="light"><span class="lab">Light</span><div class="cells"></div></div>
       <div class="row soon" data-r="set"><span class="lab">Set</span><div class="cells"></div></div>
-      <div class="foot"><span id="fno">f 072</span><span class="credit">Shot from HERO, Blender Studio, CC BY 4.0. Drawn by its artists, not by our models.</span><span class="legend"><i class="now"></i>working today<i class="later"></i>in the works</span></div>
+      <div class="foot"><span class="legend"><i class="now"></i>working today<i class="later"></i>in the works</span></div>
     </div>
   </div>
 </section>
 
-<section class="plain" id="yours">
-  <h2 class="big"><span class="ln"><span>Your drawings</span></span><span class="ln"><span>stay yours.</span></span></h2>
+<section class="plain" id="studio">
+  <h2>Built to sit inside a studio.</h2>
   <ol class="facts">
-    <li><b>01</b><p>The model runs on your own machines. A laptop is enough for in-betweening, at under a second a drawing.</p></li>
-    <li><b>02</b><p>Your art stays in your building. It is never used for training without your permission.</p></li>
-    <li><b>03</b><p>What comes out is vector line, so an animator can fix one line and keep the frame.</p></li>
+    <li><h3>Runs on your machines</h3><p>The model runs locally. A laptop is enough for in-betweening, at under a second a drawing.</p></li>
+    <li><h3>Your art stays yours</h3><p>Drawings stay in your building and are never used for training without your permission.</p></li>
+    <li><h3>Editable output</h3><p>What comes out is vector line, so an animator can fix one line and keep the frame.</p></li>
   </ol>
 </section>
 
 <section class="plain" id="team">
-  <h2 class="big"><span class="ln"><span>Team</span></span></h2>
+  <h2>Team</h2>
   <ul class="people">
     <li><span class="pic" data-photo="assets/rithwick-cut.webp"><img src="assets/rithwick-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Rithwick Sethi</h3><p>Co-founder, CEO</p></li>
     <li><span class="pic" data-photo="assets/om-cut.webp"><img src="assets/om-line.webp" alt="" width="800" height="800" loading="lazy"></span><h3>Om Kulkarni</h3><p>Co-founder</p></li>
@@ -96,19 +94,18 @@
 </section>
 
 <section class="plain end">
-  <h2 class="big"><span class="ln"><span>Making 2D animation?</span></span><span class="ln"><span><a href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: end">Talk to us.</a></span></span></h2>
+  <h2>Making 2D animation? <a href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: end">Talk to us.</a></h2>
   <a class="mail" href="mailto:founders@rabbitlab.ai" data-ev="Email: end">founders@rabbitlab.ai</a>
 </section>
 </main>
 
 <footer class="foot">
   <img src="assets/logo.svg" alt="Rabbit Labs" width="159" height="28">
-  <p>© 2026 Rabbit Labs · Pittsburgh, PA · Backed by a16z speedrun</p>
-  <p>Animation on this page: <em>HERO</em> by Blender Studio, directed by Daniel M. Lara, CC BY 4.0.</p>
+  <p>© 2026 Rabbit Labs · Pittsburgh, PA</p>
+  <p class="fine">Demo footage: HERO, Blender Studio, CC BY 4.0, drawn by its artists.</p>
 </footer>
 
-<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
-<script type="module" src="js/ui.js?v=1"></script>
+<script type="module" src="js/ui.js?v=2"></script>
 <script type="module" src="js/faces.js"></script>
 </body>
 </html>

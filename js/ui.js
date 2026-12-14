@@ -1,10 +1,10 @@
-// Everything on the page that is not the 3D scene: headings, the exposure sheet, the cursor ring.
+// Everything on the page that is not the 3D scene: headings, the exposure sheet.
 import { ready, hooks } from './main.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const body = document.body, root = document.documentElement;
-const film = $('#film'), sheet = $('#sheet'), fno = $('#fno'), cursor = $('#cursor');
+const film = $('#film'), sheet = $('#sheet');
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 const row = r => $(`.row[data-r="${r}"]`, sheet), cellsOf = r => $('.cells', row(r));
 
@@ -25,11 +25,6 @@ function build() {
   built = true;
 }
 
-// headings further down the page come up when they scroll into view
-const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) e.target.classList.add('on'); }, { threshold: .35 });
-$$('.big').forEach(el => io.observe(el));
-
-let cx = -100, cy = -100;
 hooks.push(s => {
   if (!s.cels.length) return;
   if (!built) build();
@@ -41,23 +36,16 @@ hooks.push(s => {
   // the sheet fills in as each pass arrives
   const n = s.cels.length;
   s.cels.forEach((c, i) => {
-    c.m.classList.toggle('on', c.late ? st.film > .5 : c.appear > .5);
+    c.m.classList.toggle('on', c.late ? st.film > .5 : c.appear > .5 && s.p > .09);
     c.mc.classList.toggle('on', st.flood * n > i);
     c.ml.classList.toggle('on', st.light * n > i);
   });
   s.setMark.classList.toggle('on', st.world > .2);
   row('key').classList.add('live');
   row('tween').classList.toggle('live', st.tweenK > 0);
-  row('colour').classList.toggle('live', st.brushOn > 0);
+  row('colour').classList.toggle('live', st.flood > 0);
   row('light').classList.toggle('live', st.light > 0);
   row('set').classList.toggle('live', st.world > 0);
   sheet.style.setProperty('--ph', clamp(s.fh / 96));
-  fno.textContent = 'f ' + String(s.frame).padStart(3, '0');
 
-  // cursor ring; during the colour pass it is the size of the brush
-  cx += (s.px - cx) * .3; cy += (s.py - cy) * .3;
-  cursor.style.transform = `translate(${cx}px,${cy}px)`;
-  const brush = st.brushOn > .5 && st.flood < .25;
-  cursor.style.setProperty('--r', brush ? Math.round(s.vh * .4) + 'px' : '26px');
-  cursor.classList.toggle('off', !s.seen || !brush);
 });
