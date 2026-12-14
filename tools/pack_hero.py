@@ -72,7 +72,7 @@ for L in ob['layers']:
         for P, R, fill, stroke, m, cyc in S:
             tot_in += len(P)
             rm = float(R.mean())
-            eps = diag * 0.0007 if fill else max(rm * 0.35, diag * 0.0003)
+            eps = diag * 0.0007 if fill else max(rm * 0.1, diag * 0.00012)
             P3 = np.column_stack([P, R * (0 if fill else 1.5)])
             idx = rdp(P3, eps)
             P, R = P[idx], R[idx]

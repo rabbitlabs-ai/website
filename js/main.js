@@ -118,7 +118,7 @@ function update(dt) {
   // the shot plays on a loop; before the first scroll it waits on one drawing
   // In the queue the loop stops before the closing close-ups, which were drawn to be cropped by the film frame.
   const len = film_ > .5 ? FILM_END : QUEUE_END + 2;
-  S.fh = qs.has('fh') ? +qs.get('fh') : (S.fh + dt * H.fps * run) % len;
+  S.fh = qs.has('fh') ? +qs.get('fh') : run > 0 ? (S.fh + dt * H.fps * run) % len : HERO - .5;
   const fr = Math.min(H.start + Math.floor(S.fh), H.end), fi = fr - H.start;
   S.frame = fr;
 
@@ -214,7 +214,7 @@ function update(dt) {
       u.uLight.value = light * 1.01;
       u.uColor.value = isLine || d.kind === 'fx' || flood >= 1 ? 1 : 0;
       u.uScatter.value = c === heroCel ? (1 - intro) * (1 - stackCam) : 0;
-      u.uBoil.value = isLine ? ink : 0;
+      u.uBoil.value = 0;
       u.uRepel.value = 0;
       if (u.uInkMix) {
         if (isLine) { u.uInked.value = 1; u.uInkMix.value = ink; u.uInk.value.copy(c.key ? NAVY : BLUE); u.uWidth.value = .92; u.uMinPx.value = .8; }

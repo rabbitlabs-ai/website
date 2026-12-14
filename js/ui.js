@@ -1,29 +1,15 @@
-// Everything on the page that is not the 3D scene: loader, headings, the exposure sheet, the cursor ring.
+// Everything on the page that is not the 3D scene: headings, the exposure sheet, the cursor ring.
 import { ready, hooks } from './main.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const body = document.body, root = document.documentElement;
-const film = $('#film'), sheet = $('#sheet'), fno = $('#fno'), cursor = $('#cursor'), count = $('#count'), loader = $('#loader');
+const film = $('#film'), sheet = $('#sheet'), fno = $('#fno'), cursor = $('#cursor');
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 const row = r => $(`.row[data-r="${r}"]`, sheet), cellsOf = r => $('.cells', row(r));
 
-// loader: counts to 100 while the drawings download
-let shown = 0, done = false;
-const tick = setInterval(() => {
-  shown = Math.min(shown + (done ? 9 : Math.max(.4, (85 - shown) * .06)), 100);
-  count.textContent = String(Math.floor(shown)).padStart(3, '0');
-  loader.style.setProperty('--load', shown / 100);
-  if (shown >= 100) { clearInterval(tick); start(); }
-}, 40);
-
 let S = null, built = false;
-ready.then(s => { S = s; done = true; });
-function start() {
-  body.classList.remove('loading');
-  S.intro = -.25;
-  scrollTo(0, scrollY);
-}
+ready.then(s => { S = s; });
 
 function build() {
   const N = 96, pc = n => (n - 1) / N * 100 + '%', w = k => `calc(${k / N * 100}% - 1.5px)`;
@@ -48,7 +34,7 @@ hooks.push(s => {
   if (!s.cels.length) return;
   if (!built) build();
   const p = s.p, st = s.st;
-  for (const m of marks) m.el.classList.toggle('on', !body.classList.contains('loading') && p >= m.a && p < m.b);
+  for (const m of marks) m.el.classList.toggle('on', p >= m.a && p < m.b);
   body.classList.toggle('sky', st.light > .5);
   body.classList.toggle('past', film.getBoundingClientRect().bottom < 70);
 

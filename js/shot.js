@@ -128,19 +128,39 @@ function ribbon(L, xs, ys, rs, n, cyc, col, u, rnd, lit) {
   for (let i = 0; i < segs; i++) { const p = b + i * 2, q = b + ((i + 1) % n) * 2; L.i.push(p, p + 1, q, q, p + 1, q + 1); }
 }
 
+// round the corners of an ink stroke (two rounds of Chaikin's corner cutting), so lines read as one clean sweep
+function soften(xs, ys, rs, n, cyc) {
+  for (let k = 0; k < 2; k++) {
+    const X = [], Y = [], R = [];
+    if (!cyc) { X.push(xs[0]); Y.push(ys[0]); R.push(rs[0]); }
+    const m = cyc ? n : n - 1;
+    for (let i = 0; i < m; i++) {
+      const j = (i + 1) % n;
+      X.push(xs[i] * .75 + xs[j] * .25, xs[i] * .25 + xs[j] * .75);
+      Y.push(ys[i] * .75 + ys[j] * .25, ys[i] * .25 + ys[j] * .75);
+      R.push(rs[i] * .75 + rs[j] * .25, rs[i] * .25 + rs[j] * .75);
+    }
+    if (!cyc) { X.push(xs[n - 1]); Y.push(ys[n - 1]); R.push(rs[n - 1]); }
+    xs = X; ys = Y; rs = R; n = X.length;
+  }
+  return [xs, ys, rs, n];
+}
+
 function build(dv, base, d, pal) {
   let o = base + d.off;
   const F = { p: [], c: [], u: [], rnd: [], l: [], i: [] };
   const lists = () => ({ p: [], n: [], r: [], c: [], u: [], rnd: [], l: [], i: [] });
   const L = lists(), E = lists();
   for (let s = 0; s < d.strokes; s++) {
-    const col = pal[dv.getUint8(o)], flags = dv.getUint8(o + 1), n = dv.getUint16(o + 2, true), rmax = dv.getFloat32(o + 4, true);
+    const col = pal[dv.getUint8(o)], flags = dv.getUint8(o + 1), rmax = dv.getFloat32(o + 4, true);
+    let n = dv.getUint16(o + 2, true);
     o += 8;
-    const xs = new Float32Array(n), ys = new Float32Array(n), rs = new Float32Array(n);
+    let xs = new Float32Array(n), ys = new Float32Array(n), rs = new Float32Array(n);
     for (let i = 0; i < n; i++) { xs[i] = dv.getUint16(o + i * 4, true) * d.q; ys[i] = dv.getUint16(o + i * 4 + 2, true) * d.q; }
     o += n * 4;
     for (let i = 0; i < n; i++) rs[i] = dv.getUint8(o + i) / 255 * rmax;
     o += n;
+    if (!(flags & 1) && n > 2) [xs, ys, rs, n] = soften(xs, ys, rs, n, flags & 4);
     const u = s / d.strokes, rnd = [Math.random(), Math.random(), Math.random()], lit = flags & 8 ? 1 : 0;
     if (flags & 1) {
       const pts = [];
