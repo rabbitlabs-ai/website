@@ -27,6 +27,8 @@ ol, ul { list-style: none; }
 body.sky .brand img { filter: brightness(0) invert(1); }
 body.sky .head nav a:not(.talk) { color: #fff; }
 body.sky .talk { background: #fff; color: var(--ink); }
+.head { transition: background .3s; }
+body.past .head { padding-top: 12px; padding-bottom: 12px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 body.past .brand img { filter: none; }
 body.past .head nav a:not(.talk) { color: var(--ink); }
 body.past .talk { background: var(--ink); color: #fff; }
@@ -132,9 +134,10 @@ footer.foot .fine { font-size: 10px; opacity: .38; }
   .beat p { font-size: 15px; margin-top: 12px; }
   .beat .go { margin-top: 18px; }
   .stage::after { width: 100%; height: 55%; bottom: auto; background: linear-gradient(rgba(10, 37, 64, .5), rgba(10, 37, 64, 0)); }
-  .backed { bottom: calc(var(--pad) + 96px); }
+  .backed { bottom: calc(var(--pad) + 92px); flex-direction: row; align-items: center; gap: 8px; font-size: 12px; }
+  .backed img { width: 118px; }
   .sheet .lab { font-size: 9.5px; }
-  .laptop { right: 3vw; left: 3vw; width: auto; top: auto; bottom: 9vh; transform: none; }
+  .laptop { right: 3vw; left: 3vw; width: auto; top: auto; bottom: 13vh; transform: none; }
   .beat.last { width: auto; }
   .app { font-size: 2.3cqw; }
   .app .tl { --lab: 19cqw; }

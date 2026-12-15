@@ -121,7 +121,7 @@ function update(dt) {
 
   // On the opening screen the shot plays as line art. It holds still while the keys and in-betweens arrive, then plays again.
   const solo = 1 - span(p, .04, .08);
-  const run = still ? 0 : Math.max(solo > 0 ? 1 : 0, ease(span(p, .4, .43)));
+  const run = still ? 0 : Math.max(solo > 0 && S.intro > 1.2 ? 1 : 0, ease(span(p, .4, .43)));
   const keysK = span(p, .1, .22), tweenK = span(p, .26, .4);
   const dock = easeIO(span(p, .87, .97)), orbit = 0;
   // once the shot sits inside the tool on the laptop, it is made again there, pass by pass
@@ -131,7 +131,7 @@ function update(dt) {
   const toFilm = easeIO(span(p, .6, .72)), light = ease(span(p, .62, .72)) * dm.light, film_ = ease(span(p, .66, .72));
   const world = span(p, .74, .84) * dm.world;
   const stackCam = easeIO(span(p, .06, .18));
-  const intro = easeOut(clamp(S.intro));
+  const intro = clamp(S.intro);                     // the first drawing is drawn stroke by stroke, then the shot starts to play
 
   // the shot plays on a loop; before the first scroll it waits on one drawing
   // In the queue the loop stops before the closing close-ups, which were drawn to be cropped by the film frame.
@@ -145,10 +145,12 @@ function update(dt) {
   if (!wide) {
     // an upright screen cannot hold the film frame, so the camera follows the figure instead
     S.track.lerp(S.cur ? S.cur.c : F0, Math.min(1, dt * 3.5));
-    look(f0, f0.p.clone(), S.track.clone().add(_t.set(0, 0, -.4)), 36);
+    // wide enough to take in most of the film frame's width, with the figure below the heading
+    const C = H.cams[fi], pv = Math.atan(C.sensor / 2 / C.lens * tune('pw', .8) / (S.vw / S.vh)) * 360 / Math.PI;
+    look(f0, f0.p.clone(), S.track.clone().add(_t.set(0, 0, tune('pz', .8))), Math.min(pv, 75));
   }
-  const hs = 2.6, hd = hs / (2 * tanV(26)) * (wide ? 1.75 : 2.6);
-  const heroAt = F0.clone().add(new THREE.Vector3(wide ? -hs * .82 : 0, 0, wide ? -.1 : 1.2));
+  const hs = 2.6, hd = hs / (2 * tanV(26)) * (wide ? 1.75 : 3.3);
+  const heroAt = F0.clone().add(new THREE.Vector3(wide ? -hs * .82 : 0, 0, wide ? -.1 : .9));
   look(P.hero, heroAt.clone().add(new THREE.Vector3(wide ? .5 : 0, -hd, .1)), heroAt, 26);
   const sAt = F0.clone().add(new THREE.Vector3(tune('ax', wide ? 2.5 : 1.7), tune('ay', 3), tune('az', wide ? 1.05 : .1)));
   look(P.wide, F0.clone().add(new THREE.Vector3(tune('cx', wide ? -1.5 : -1), tune('cy', wide ? -10.6 : -13.5), tune('cz', .9))), sAt, tune('fov', 36));
@@ -209,6 +211,7 @@ function update(dt) {
       let a = Math.min(c.appear * 4, 1) * far * far * (1 - film_) * (c === cur ? 1 : 1 - span(toFilm, .12, .6));
       if (past || solo > 0 && c !== cur) a = 0;
       if (c.appear < 1) reveal = c.appear * 1.02;
+      if (intro < 1) reveal = Math.min(reveal, (intro * intro * (3 - 2 * intro) * .6 + intro * .4) * 1.02);
       // in the film
       let b = 0;
       if (showing) {
@@ -231,7 +234,7 @@ function update(dt) {
       u.uAlpha.value = isLine && m === d.fill ? alpha * (1 - ink) : alpha; u.uReveal.value = reveal;
       u.uLight.value = light * 1.01;
       u.uColor.value = isLine || d.kind === 'fx' ? 1 : flood;
-      u.uScatter.value = (1 - intro) * (1 - stackCam);
+      u.uScatter.value = 0;
       u.uBoil.value = 0;
       u.uRepel.value = 0;
       if (u.uInkMix) {
@@ -265,7 +268,7 @@ let last = 0;
 function loop(ms) {
   const dt = Math.min((ms - last) / 1000, .1); last = ms;
   S.t = (ms - S.t0) / 1000;
-  S.intro += dt / 2.4;
+  S.intro += dt / 2.2;
   S.p += (S.target - S.p) * (still ? 1 : Math.min(1, dt * 5));
   if (!S.off) { const a = performance.now(); update(dt); renderer.render(scene, cam); S.ms = (S.ms || 0) * .95 + (performance.now() - a) * .05; }
   for (const f of hooks) f(S);
@@ -284,7 +287,7 @@ export const ready = (async () => {
   set = await loadSet('assets/set.bin', H, PAPER);
   scene.add(set.group);
   place(); resize(); measure();
-  S.p = S.target; S.t0 = performance.now(); S.intro = qs.has('p') ? 1 : 0;
+  S.p = S.target; S.t0 = performance.now(); S.intro = qs.has('p') ? 2 : qs.has('i') ? +qs.get('i') : 0;
   requestAnimationFrame(ms => { last = ms; loop(ms); });
   return S;
 })();

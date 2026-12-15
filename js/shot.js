@@ -110,7 +110,7 @@ function material(line) {
 }
 
 // one ribbon per stroke: two vertices a point, pushed apart along the normal in the vertex shader
-function ribbon(L, xs, ys, rs, n, cyc, col, u, rnd, lit) {
+function ribbon(L, xs, ys, rs, n, cyc, col, u, rnd, lit, du = 0) {
   const b = L.p.length / 3;
   for (let i = 0; i < n; i++) {
     const a = cyc ? (i + n - 1) % n : Math.max(i - 1, 0), c = cyc ? (i + 1) % n : Math.min(i + 1, n - 1);
@@ -122,7 +122,7 @@ function ribbon(L, xs, ys, rs, n, cyc, col, u, rnd, lit) {
     if (tl < 1e-4) { tx = bx; ty = by; } else { tx /= tl; ty /= tl; }
     // miter, limited so sharp turns do not spike
     const m = Math.min(1 / Math.max(tx * bx + ty * by, .5), 2), nx = -ty * m, ny = tx * m;
-    for (const sd of [1, -1]) { L.p.push(xs[i], 0, ys[i]); L.n.push(nx * sd, ny * sd); L.r.push(rs[i]); L.c.push(col.r, col.g, col.b); L.u.push(u); L.rnd.push(...rnd); L.l.push(lit); }
+    for (const sd of [1, -1]) { L.p.push(xs[i], 0, ys[i]); L.n.push(nx * sd, ny * sd); L.r.push(rs[i]); L.c.push(col.r, col.g, col.b); L.u.push(u + du * i / n); L.rnd.push(...rnd); L.l.push(lit); }
   }
   const segs = cyc ? n : n - 1;
   for (let i = 0; i < segs; i++) { const p = b + i * 2, q = b + ((i + 1) % n) * 2; L.i.push(p, p + 1, q, q, p + 1, q + 1); }
@@ -170,7 +170,7 @@ function build(dv, base, d, pal) {
       for (const t of THREE.ShapeUtils.triangulateShape(pts, [])) F.i.push(b + t[0], b + t[1], b + t[2]);
       // the fill's own outline, which closes the hairline gaps between neighbouring fills
       if (flags & 2) ribbon(E, xs, ys, rs, n, true, col, u, rnd, lit);
-    } else if (flags & 2) ribbon(L, xs, ys, rs, n, flags & 4, col, u, rnd, lit);
+    } else if (flags & 2) ribbon(L, xs, ys, rs, n, flags & 4, col, u, rnd, lit, 1 / d.strokes);
   }
   const geo = (pos, idx, attrs) => {
     const g = new THREE.BufferGeometry();
