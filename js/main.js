@@ -147,8 +147,8 @@ function update(dt) {
     S.track.lerp(S.cur ? S.cur.c : F0, Math.min(1, dt * 3.5));
     look(f0, f0.p.clone(), S.track.clone().add(_t.set(0, 0, -.4)), 36);
   }
-  const hs = 2.6, hd = hs / (2 * tanV(26)) * (wide ? 1.75 : 2.1);
-  const heroAt = F0.clone().add(new THREE.Vector3(wide ? -hs * .82 : 0, 0, wide ? -.1 : .45));
+  const hs = 2.6, hd = hs / (2 * tanV(26)) * (wide ? 1.75 : 2.6);
+  const heroAt = F0.clone().add(new THREE.Vector3(wide ? -hs * .82 : 0, 0, wide ? -.1 : 1.2));
   look(P.hero, heroAt.clone().add(new THREE.Vector3(wide ? .5 : 0, -hd, .1)), heroAt, 26);
   const sAt = F0.clone().add(new THREE.Vector3(tune('ax', wide ? 2.5 : 1.7), tune('ay', 3), tune('az', wide ? 1.05 : .1)));
   look(P.wide, F0.clone().add(new THREE.Vector3(tune('cx', wide ? -1.5 : -1), tune('cy', wide ? -10.6 : -13.5), tune('cz', .9))), sAt, tune('fov', 36));
