@@ -5,10 +5,10 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const body = document.body;
 const film = $('#film'), sheet = $('#sheet'), gl = $('#gl'), stage = gl.parentNode;
-const app = $('#app'), view = $('#view'), frame = $('#frame'), tl = $('#tl'), cur = $('#cur'), frNo = $('#fr');
+const app = $('#app'), view = $('#view'), frame = $('#frame'), tl = $('#tl'), frNo = $('#fr');
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 const row = r => $(`.row[data-r="${r}"]`, sheet);
-const pass = Object.fromEntries($$('.passes li', app).map(li => [li.dataset.s, li]));
+const toolRow = r => $(`.row[data-r="${r}"]`, tl);
 
 let S = null, built = false;
 ready.then(s => { S = s; });
@@ -38,7 +38,7 @@ hooks.push(s => {
   const k = st.dock;
   stage.style.setProperty('--dock', k.toFixed(3));
   if (k > 0) {
-    const v = view.getBoundingClientRect(), stg = stage.getBoundingClientRect(), m = v.width * .03;
+    const v = view.getBoundingClientRect(), stg = stage.getBoundingClientRect(), m = v.width * .03 * 1;
     const fw = v.width - 2 * m, z1 = fw / s.vw, fhh = Math.min(v.height - 2 * m, s.vh * z1), top = (v.height - fhh) / 2;
     frame.style.cssText = `left:${m}px;top:${top}px;width:${fw}px;height:${fhh}px`;
     const cut = Math.max(0, (s.vh - fhh / z1) / 2) * k;        // a tall window is cropped to the frame
@@ -47,7 +47,6 @@ hooks.push(s => {
     gl.style.opacity = dm.fade;
 
     // the tool itself
-    const nk = s.cels.filter(c => c.key).length, nt = n - nk;
     s.cels.forEach((c, i) => {
       const o = onTool[i];
       o.m.classList.toggle('on', c.key || i < dm.tw * n);
@@ -55,16 +54,11 @@ hooks.push(s => {
       o.ml.classList.toggle('on', dm.light * n > i);
     });
     onTool.set.classList.toggle('on', dm.world > .5);
-    const val = { key: 1, tween: dm.tw, colour: dm.flood, light: dm.light, set: dm.world };
-    for (const r in pass) { pass[r].style.setProperty('--v', val[r].toFixed(3)); pass[r].classList.toggle('live', dm.aim === r || r === 'key'); }
-    pass.key.children[1].textContent = nk;
-    pass.tween.children[1].textContent = dm.tw < 1 ? `${Math.round(dm.tw * nt)} / ${nt}` : nt;
+    // the row being worked on is the one that reads dark
+    const at = dm.tw < 1 ? 'tween' : dm.flood < 1 ? 'colour' : dm.light < 1 ? 'light' : dm.world < 1 ? 'set' : null;
+    for (const r of ['key', 'tween', 'colour', 'light', 'set']) toolRow(r).classList.toggle('live', at ? r === at || r === 'key' && at === 'tween' && dm.tw === 0 : true);
     frNo.textContent = Math.floor(s.fh) + 1;
     tl.style.setProperty('--ph', clamp(s.fh / 96));
-    const a = app.getBoundingClientRect(), t = dm.aim ? $('u', pass[dm.aim]).getBoundingClientRect() : null;
-    const cx = t ? t.left + t.width * .3 - a.left : v.left - a.left + v.width * .82, cy = t ? t.top + t.height * .4 - a.top : v.top - a.top + v.height * .8;
-    cur.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
-    cur.classList.toggle('press', dm.press);
   } else if (gl.style.transform) { gl.style.transform = gl.style.clipPath = gl.style.opacity = ''; }
 
   // the sheet fills in as each pass arrives
