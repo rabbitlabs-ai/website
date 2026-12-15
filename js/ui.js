@@ -6,7 +6,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const body = document.body;
 const film = $('#film'), sheet = $('#sheet'), gl = $('#gl'), stage = gl.parentNode;
 const app = $('#app'), view = $('#view'), frame = $('#frame'), tl = $('#tl'), frNo = $('#fr');
-const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, c: +(el.dataset.c || -9) }));
 const row = r => $(`.row[data-r="${r}"]`, sheet);
 const toolRow = r => $(`.row[data-r="${r}"]`, tl);
 
@@ -30,7 +30,14 @@ hooks.push(s => {
   if (!s.cels.length) return;
   if (!built) build();
   const p = s.p, st = s.st, dm = st.demo, n = s.cels.length;
-  for (const m of marks) m.el.classList.toggle('on', p >= m.a && p < m.b);
+  // each heading first arrives large in the middle, over a blurred scene, then settles into its corner
+  let card = false;
+  for (const m of marks) {
+    const big = p >= m.a && p < m.c;
+    m.el.classList.toggle('on', p >= m.a && p < m.b); m.el.classList.toggle('big', big || p < m.a && m.c > 0);
+    card = card || big;
+  }
+  body.classList.toggle('card', card);
   body.classList.toggle('sky', st.light > .5 && st.dock < .35);
   body.classList.toggle('past', film.getBoundingClientRect().bottom < 70);
 
