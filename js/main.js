@@ -25,7 +25,7 @@ const cam = new THREE.PerspectiveCamera(30, 1, .05, 3000);
 cam.matrixAutoUpdate = false;
 shared.uPaper.value = PAPER;
 
-const S = { p: 0, target: 0, t: 0, t0: performance.now(), intro: 0, vw: 1, vh: 1, dpr: 1, mx: 0, my: 0, sx: 0, sy: 0, px: -999, py: -999, seen: false, frame: 1, fh: HERO - 1 + .5, down: false, scrub: 0, drag: 0, yaw: 0, st: {}, cels: [], track: new THREE.Vector3(0, 0, 2.1), cur: null };
+const S = { p: 0, target: 0, t: 0, t0: performance.now(), intro: 0, vw: 1, vh: 1, dpr: 1, mx: 0, my: 0, sx: 0, sy: 0, px: -999, py: -999, seen: false, frame: 1, fh: HERO - 1 + .5, down: false, demoT: 0, st: {}, cels: [], track: new THREE.Vector3(0, 0, 2.1), cur: null };
 window.__rl = S;
 
 // ---- poses -----------------------------------------------------------------------------------------------------
@@ -102,6 +102,18 @@ function place() {
 // a point s units down the queue, which bends away to the side so the waiting drawings can be seen
 const queue = (s, out) => out.set(F0.x + tune('qx', 1.5) * s, F0.y + s, F0.z + tune('qz', .04) * s);
 
+// The loop that plays on the laptop: the finished shot, then keys only, then each pass run in turn.
+const DEMO = 15;
+function demo(T) {
+  const t = T % DEMO, d = { t, tw: 1, flood: 1, light: 1, world: 1, fade: 1, aim: null, press: false };
+  if (t < 3.3) { d.fade = 1 - span(t, 3, 3.3); return d; }
+  d.fade = span(t, 3.3, 3.6);
+  d.tw = span(t, 5.6, 8.4); d.flood = ease(span(t, 9.4, 10.8)); d.light = ease(span(t, 11, 12.2)); d.world = span(t, 12.4, 13.8);
+  d.aim = t < 4.2 ? null : t < 8.6 ? 'tween' : t < 10.2 ? 'colour' : t < 11.6 ? 'light' : t < 13.6 ? 'set' : null;
+  d.press = [5.6, 9.4, 11, 12.4].some(x => t > x - .14 && t < x + .1);
+  return d;
+}
+
 // ---- frame -----------------------------------------------------------------------------------------------------
 const order = [], _q = new THREE.Vector3(), _t = new THREE.Vector3();
 function update(dt) {
@@ -111,9 +123,13 @@ function update(dt) {
   const solo = 1 - span(p, .04, .08);
   const run = still ? 0 : Math.max(solo > 0 ? 1 : 0, ease(span(p, .4, .43)));
   const keysK = span(p, .1, .22), tweenK = span(p, .26, .4);
-  const flood = ease(span(p, .5, .58)), ink = 1 - ease(span(p, .5, .58));
-  const toFilm = easeIO(span(p, .6, .72)), light = ease(span(p, .62, .72)), film_ = ease(span(p, .66, .72));
-  const world = span(p, .74, .84), orbit = 0, dock = easeIO(span(p, .87, .97));
+  const dock = easeIO(span(p, .87, .97)), orbit = 0;
+  // once the shot sits inside the tool on the laptop, it is made again there, pass by pass
+  S.demoT = qs.has('dt') ? +qs.get('dt') : dock > .99 ? S.demoT + dt : 0;
+  const dm = demo(S.demoT);
+  const flood = ease(span(p, .5, .58)) * dm.flood, ink = 1 - flood;
+  const toFilm = easeIO(span(p, .6, .72)), light = ease(span(p, .62, .72)) * dm.light, film_ = ease(span(p, .66, .72));
+  const world = span(p, .74, .84) * dm.world;
   const stackCam = easeIO(span(p, .06, .18));
   const intro = easeOut(clamp(S.intro));
 
@@ -172,8 +188,8 @@ function update(dt) {
   }
   if (!cur) for (const c of cels) if (c.appear > .02) cur = c;    // before the first drawing of a loop, the last one holds
   let filmCur = cels[0];
-  for (const c of cels) if (c.n <= fr) filmCur = c;
-  const showing = fr < filmCur.end;
+  for (const c of cels) if (c.n <= fr && (c.key || c.i < dm.tw * cels.length)) filmCur = c;
+  const showing = dm.tw < 1 || fr < filmCur.end;       // until the in-betweens exist, each key holds
   S.cur = filmCur;
 
   order.length = 0;
@@ -181,7 +197,7 @@ function update(dt) {
     const c = d.cel;
     let alpha = 0, reveal = 2;
     if (d.kind === 'fx') {
-      alpha = fr >= d.n && fr < d.end ? film_ * (d.layer.startsWith('Placa') ? world : 1) : 0;
+      alpha = fr >= d.n && fr < d.end ? film_ * dm.flood * (d.layer.startsWith('Placa') ? world : 1) : 0;
       d.pos.copy(d.tB); d.sc = d.k;
     } else {
       // in the queue
@@ -198,7 +214,7 @@ function update(dt) {
       if (showing) {
         const gap = filmCur.i - c.i;
         if (gap === 0) b = film_;
-        else if (gap > 0 && gap <= 3 && d.kind === 'line') b = film_ * [0, .3, .16, .07][gap] * ink;
+        else if (gap > 0 && gap <= 3 && d.kind === 'line' && (c.key || c.i < dm.tw * cels.length)) b = film_ * [0, .3, .16, .07][gap] * ink;
       }
       alpha = Math.max(a, b);
       if (b > a) reveal = 2;
@@ -229,7 +245,7 @@ function update(dt) {
   order.sort((a, b) => (a.front - b.front) || (a.cel === b.cel ? a.sub - b.sub : b.cel.ds - a.cel.ds) );
   order.forEach((d, i) => d.meshes.forEach((m, j) => { m.renderOrder = 10 + i * 4 + j; }));
 
-  Object.assign(S.st, { dock, run, keysK, tweenK, flood, light, world, orbit, toFilm, film: film_, len });
+  Object.assign(S.st, { demo: dm, dock, run, keysK, tweenK, flood, light, world, orbit, toFilm, film: film_, len });
   S.cels = cels;
   set.update(fi, world, light);
 }

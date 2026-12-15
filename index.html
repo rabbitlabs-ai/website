@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://rabbitlab.ai/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body>
 
@@ -59,13 +59,38 @@
       <p>One model for each pass of the 2D pipeline.</p>
     </div>
 
-    <div class="beat" data-a="0.9" data-b="2">
+    <div class="beat last" data-a="0.9" data-b="2">
       <h2>It all runs on a laptop in your studio.</h2>
       <p>Under a second per in-between. Your drawings never leave your machines, and are never used for training without your permission.</p>
       <a class="go" href="https://calendly.com/founders-rabbitlab/1-1-founders" data-ev="Book call: film">Talk to us</a>
     </div>
     <div class="laptop" id="laptop" aria-hidden="true">
-      <div class="lid"><div class="screen" id="screen"></div></div>
+      <div class="lid"><div class="screen" id="screen">
+        <div class="app" id="app">
+          <div class="top"><img src="assets/logo.svg" alt=""><span>shot_023</span><span class="at">Frame <b id="fr">1</b></span></div>
+          <div class="tools"><svg viewBox="0 0 24 24"><path d="M6 3l12 9.5h-6.2L9 19z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 20l1.2-4.4L16 4.8l3.2 3.2L8.4 18.8z"/><path d="M13.6 7.2l3.2 3.2"/></svg><svg viewBox="0 0 24 24"><path d="M8.5 19l-4.5-4.5L14 4.5l6 6L11.5 19z"/><path d="M8.5 19H20"/></svg><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5.2"/><path d="M7.5 14.4c-1.2 2.6-.4 4.6 1.8 5.6"/></svg><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6L21 21"/></svg></div>
+          <div class="view" id="view"><div class="frame" id="frame"></div></div>
+          <div class="passes">
+            <p>Passes</p>
+            <ol>
+          <li data-s="key"><span>Keys</span><em></em><b><i></i></b></li>
+          <li data-s="tween"><span>In-betweens</span><em></em><u></u><b><i></i></b></li>
+          <li data-s="colour" class="soon"><span>Colour</span><em></em><u></u><b><i></i></b></li>
+          <li data-s="light" class="soon"><span>Light</span><em></em><u></u><b><i></i></b></li>
+          <li data-s="set" class="soon"><span>Set</span><em></em><u></u><b><i></i></b></li>
+            </ol>
+            <p class="local">Running on this machine</p>
+          </div>
+          <div class="tl" id="tl">
+        <div class="row" data-r="key"><span class="lab">Key</span><div class="cells"></div></div>
+        <div class="row" data-r="tween"><span class="lab">In-between</span><div class="cells"></div></div>
+        <div class="row soon" data-r="colour"><span class="lab">Colour</span><div class="cells"></div></div>
+        <div class="row soon" data-r="light"><span class="lab">Light</span><div class="cells"></div></div>
+        <div class="row soon" data-r="set"><span class="lab">Set</span><div class="cells"></div></div>
+          </div>
+          <svg class="cur" id="cur" viewBox="0 0 24 24"><path d="M5 2l14 11.2h-7.4L8.4 21z"/></svg>
+        </div>
+      </div></div>
       <div class="base"></div>
     </div>
 
@@ -101,6 +126,6 @@
   <p class="fine">Demo footage: HERO, Blender Studio, CC BY 4.0, drawn by its artists.</p>
 </footer>
 
-<script type="module" src="js/ui.js?v=6"></script>
+<script type="module" src="js/ui.js?v=7"></script>
 </body>
 </html>

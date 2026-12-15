@@ -1,58 +1,84 @@
-// Everything on the page that is not the 3D scene: headings, the exposure sheet.
+// Everything on the page that is not the 3D scene: headings, the exposure sheet, the tool on the laptop.
 import { ready, hooks } from './main.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const body = document.body, root = document.documentElement;
-const film = $('#film'), sheet = $('#sheet'), gl = $('#gl'), stage = gl.parentNode, screen_ = $('#screen');
+const body = document.body;
+const film = $('#film'), sheet = $('#sheet'), gl = $('#gl'), stage = gl.parentNode;
+const app = $('#app'), view = $('#view'), frame = $('#frame'), tl = $('#tl'), cur = $('#cur'), frNo = $('#fr');
 const marks = $$('.film [data-a]').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
-const row = r => $(`.row[data-r="${r}"]`, sheet), cellsOf = r => $('.cells', row(r));
+const row = r => $(`.row[data-r="${r}"]`, sheet);
+const pass = Object.fromEntries($$('.passes li', app).map(li => [li.dataset.s, li]));
 
 let S = null, built = false;
 ready.then(s => { S = s; });
 
-function build() {
+// one mark per drawing in each row of a sheet
+function fill(root) {
   const N = 96, pc = n => (n - 1) / N * 100 + '%', w = k => `calc(${k / N * 100}% - 1.5px)`;
-  const add = (r, c, span) => { const i = document.createElement('i'); i.style.left = pc(c.n); i.style.width = w(span); cellsOf(r).append(i); return i; };
-  for (const c of S.cels) {
-    c.m = add(c.key ? 'key' : 'tween', c, 1);
-    c.late = c.n > 76;
-    c.mc = add('colour', c, Math.min(c.end, N + 1) - c.n);
-    c.ml = add('light', c, Math.min(c.end, N + 1) - c.n);
-  }
-  const all = document.createElement('i'); all.style.left = 0; all.style.width = '100%'; all.style.transformOrigin = '0 50%'; cellsOf('set').append(all);
-  S.setMark = all;
-  built = true;
+  const cells = r => $(`.row[data-r="${r}"] .cells`, root);
+  const add = (r, c, span) => { const i = document.createElement('i'); i.style.left = pc(c.n); i.style.width = w(span); cells(r).append(i); return i; };
+  const out = S.cels.map(c => ({ m: add(c.key ? 'key' : 'tween', c, 1), mc: add('colour', c, Math.min(c.end, N + 1) - c.n), ml: add('light', c, Math.min(c.end, N + 1) - c.n), late: c.n > 76 }));
+  const all = document.createElement('i'); all.style.left = 0; all.style.width = '100%'; cells('set').append(all);
+  out.set = all;
+  return out;
 }
+let onSheet, onTool;
+function build() { onSheet = fill(sheet); onTool = fill(tl); built = true; }
 
 hooks.push(s => {
   if (!s.cels.length) return;
   if (!built) build();
-  const p = s.p, st = s.st;
+  const p = s.p, st = s.st, dm = st.demo, n = s.cels.length;
   for (const m of marks) m.el.classList.toggle('on', p >= m.a && p < m.b);
   body.classList.toggle('sky', st.light > .5 && st.dock < .35);
   body.classList.toggle('past', film.getBoundingClientRect().bottom < 70);
 
-  // at the end the canvas shrinks into the laptop's screen
-  const sc = screen_.getBoundingClientRect(), stg = gl.parentNode.getBoundingClientRect(), k = st.dock;
-  root.style.setProperty('--ar', (s.vw / s.vh).toFixed(4));
+  // at the end the canvas shrinks into the tool's viewport on the laptop
+  const k = st.dock;
   stage.style.setProperty('--dock', k.toFixed(3));
-  const z = 1 + (sc.width / s.vw - 1) * k;
-  gl.style.transform = k > 0 ? `translate(${(sc.left - stg.left) * k}px,${(sc.top - stg.top) * k}px) scale(${z})` : '';
+  if (k > 0) {
+    const v = view.getBoundingClientRect(), stg = stage.getBoundingClientRect(), m = v.width * .03;
+    const fw = v.width - 2 * m, z1 = fw / s.vw, fhh = Math.min(v.height - 2 * m, s.vh * z1), top = (v.height - fhh) / 2;
+    frame.style.cssText = `left:${m}px;top:${top}px;width:${fw}px;height:${fhh}px`;
+    const cut = Math.max(0, (s.vh - fhh / z1) / 2) * k;        // a tall window is cropped to the frame
+    gl.style.transform = `translate(${(v.left + m - stg.left) * k}px,${(v.top + top + fhh / 2 - s.vh * z1 / 2 - stg.top) * k}px) scale(${1 + (z1 - 1) * k})`;
+    gl.style.clipPath = cut > .5 ? `inset(${cut}px 0)` : '';
+    gl.style.opacity = dm.fade;
+
+    // the tool itself
+    const nk = s.cels.filter(c => c.key).length, nt = n - nk;
+    s.cels.forEach((c, i) => {
+      const o = onTool[i];
+      o.m.classList.toggle('on', c.key || i < dm.tw * n);
+      o.mc.classList.toggle('on', dm.flood * n > i);
+      o.ml.classList.toggle('on', dm.light * n > i);
+    });
+    onTool.set.classList.toggle('on', dm.world > .5);
+    const val = { key: 1, tween: dm.tw, colour: dm.flood, light: dm.light, set: dm.world };
+    for (const r in pass) { pass[r].style.setProperty('--v', val[r].toFixed(3)); pass[r].classList.toggle('live', dm.aim === r || r === 'key'); }
+    pass.key.children[1].textContent = nk;
+    pass.tween.children[1].textContent = dm.tw < 1 ? `${Math.round(dm.tw * nt)} / ${nt}` : nt;
+    frNo.textContent = Math.floor(s.fh) + 1;
+    tl.style.setProperty('--ph', clamp(s.fh / 96));
+    const a = app.getBoundingClientRect(), t = dm.aim ? $('u', pass[dm.aim]).getBoundingClientRect() : null;
+    const cx = t ? t.left + t.width * .3 - a.left : v.left - a.left + v.width * .82, cy = t ? t.top + t.height * .4 - a.top : v.top - a.top + v.height * .8;
+    cur.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+    cur.classList.toggle('press', dm.press);
+  } else if (gl.style.transform) { gl.style.transform = gl.style.clipPath = gl.style.opacity = ''; }
 
   // the sheet fills in as each pass arrives
-  const n = s.cels.length;
   s.cels.forEach((c, i) => {
-    c.m.classList.toggle('on', c.late ? st.film > .5 : c.appear > .5 && s.p > .09);
-    c.mc.classList.toggle('on', st.flood * n > i);
-    c.ml.classList.toggle('on', st.light * n > i);
+    const o = onSheet[i];
+    o.m.classList.toggle('on', o.late ? st.film > .5 : c.appear > .5 && s.p > .09);
+    o.mc.classList.toggle('on', st.flood * n > i);
+    o.ml.classList.toggle('on', st.light * n > i);
   });
-  s.setMark.classList.toggle('on', st.world > .2);
+  onSheet.set.classList.toggle('on', st.world > .2);
   row('key').classList.add('live');
   row('tween').classList.toggle('live', st.tweenK > 0);
   row('colour').classList.toggle('live', st.flood > 0);
   row('light').classList.toggle('live', st.light > 0);
   row('set').classList.toggle('live', st.world > 0);
   sheet.style.setProperty('--ph', clamp(s.fh / 96));
-
 });
