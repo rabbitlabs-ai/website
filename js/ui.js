@@ -30,14 +30,22 @@ hooks.push(s => {
   if (!s.cels.length) return;
   if (!built) build();
   const p = s.p, st = s.st, dm = st.demo, n = s.cels.length;
-  // each heading first arrives large in the middle, over a blurred scene, then settles into its corner
-  let card = false;
+  // each heading arrives large in the middle while the scene falls out of focus, then drifts to its corner as you keep scrolling
+  let soft = 0;
   for (const m of marks) {
-    const big = p >= m.a && p < m.c;
-    m.el.classList.toggle('on', p >= m.a && p < m.b); m.el.classList.toggle('big', big || p < m.a && m.c > 0);
-    card = card || big;
+    m.el.classList.toggle('on', p >= m.a && p < m.b);
+    if (m.c < 0) continue;
+    const io = x => x * x * (3 - 2 * x), sp = (x, a, b) => clamp((x - a) / (b - a));
+    const show = io(sp(p, m.a, m.a + .014)) * (1 - io(sp(p, m.b - .014, m.b))), u = sp(p, m.c - .03, m.c + .02), k = u * u * u * (u * (u * 6 - 15) + 10);
+    const h = m.el.firstElementChild, w = h.offsetWidth, z = Math.min(1.5, (s.vw - 36) / w, s.vw * .62 / w + .45);
+    const x = (s.vw - w * z) / 2 - m.el.offsetLeft, y = s.vh * .45 - h.offsetHeight * z / 2 - m.el.offsetTop;
+    const sc = 1 + (z - 1) * (1 - k);
+    m.el.style.opacity = show.toFixed(3);
+    m.el.style.transform = `translate(${(x * (1 - k)).toFixed(1)}px,${(y * (1 - k) + (1 - io(sp(p, m.a, m.a + .014))) * 18).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    m.el.lastElementChild.style.opacity = (k * k * .8).toFixed(3);
+    soft = Math.max(soft, show * (1 - k));
   }
-  body.classList.toggle('card', card);
+  if (soft !== film._soft) { film._soft = soft; gl.style.filter = soft > .004 ? `blur(${(soft * 12).toFixed(1)}px) opacity(${(1 - soft * .55).toFixed(3)})` : ''; }
   body.classList.toggle('sky', st.light > .5 && st.dock < .35);
   body.classList.toggle('past', film.getBoundingClientRect().bottom < 70);
 
