@@ -31,17 +31,24 @@ hooks.push(s => {
   if (!built) build();
   const p = s.p, st = s.st, dm = st.demo, n = s.cels.length;
   // each heading arrives large in the middle while the scene falls out of focus, then drifts to its corner as you keep scrolling
-  let soft = 0;
+  let soft = 0; const now = performance.now(), dt = Math.min((now - (film._t || now)) / 1000, .1); film._t = now;
   for (const m of marks) {
-    m.el.classList.toggle('on', p >= m.a && p < m.b);
+    const on = p >= m.a && p < m.b;
+    m.el.classList.toggle('on', on);
     if (m.c < 0) continue;
+    // however fast the scroll, a heading that has just arrived holds in the middle for a moment before it moves off
+    if (on && !m.was && m.from < m.a) m.t0 = now;
+    m.was = on; m.from = p;
+    const age = (now - (m.t0 ?? -1e9)) / 1000;
     const io = x => x * x * (3 - 2 * x), sp = (x, a, b) => clamp((x - a) / (b - a));
-    const show = io(sp(p, m.a, m.a + .014)) * (1 - io(sp(p, m.b - .014, m.b))), u = sp(p, m.c - .03, m.c + .02), k = u * u * u * (u * (u * 6 - 15) + 10);
+    const want = on ? 1 - io(sp(p, m.b - .014, m.b)) : 0;
+    m.show = (m.show ?? want) + clamp(want - (m.show ?? want), -dt / .3, dt / .5);
+    const show = io(m.show), u = Math.min(sp(p, m.c - .03, m.c + .02), sp(age, .9, 2)), k = u * u * u * (u * (u * 6 - 15) + 10);
     const h = m.el.firstElementChild, w = h.offsetWidth, z = Math.min(1.5, (s.vw - 36) / w, s.vw * .62 / w + .45);
     const x = (s.vw - w * z) / 2 - m.el.offsetLeft, y = s.vh * .45 - h.offsetHeight * z / 2 - m.el.offsetTop;
     const sc = 1 + (z - 1) * (1 - k);
     m.el.style.opacity = show.toFixed(3);
-    m.el.style.transform = `translate(${(x * (1 - k)).toFixed(1)}px,${(y * (1 - k) + (1 - io(sp(p, m.a, m.a + .014))) * 18).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    m.el.style.transform = `translate(${(x * (1 - k)).toFixed(1)}px,${(y * (1 - k) + (1 - show) * 14).toFixed(1)}px) scale(${sc.toFixed(4)})`;
     m.el.lastElementChild.style.opacity = (k * k * .8).toFixed(3);
     soft = Math.max(soft, show * (1 - k));
   }
